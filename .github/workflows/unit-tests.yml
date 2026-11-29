@@ -1,13 +1,11 @@
 # ============================================
 # KATA Architecture - Unit Test Pipeline
 # ============================================
-# Purpose: Run the boilerplate's own unit tests (`bun test`: cli/, scripts/,
-# tests/utils/, packages/; `bun run skills:test`: .agents/skills/, which a bare
-# `bun test` skips) and the repo:check gates that build.yml does not run, on
-# every push. Before this workflow those tests gated
-# only on a laptop. Job ConsumerMatrix syncs one throwaway downstream project
-# per harness shape from the pushed commit and runs a project's gates there. The Playwright suites are not here: bunfig.toml keeps
-# `bun test` off tests/e2e/ and tests/integration/.
+# Purpose: on every push, run each `ci` check of the evidence contract
+# (`evidence.static` in .agents/project.yaml) as its own job, named by the
+# check id (job ContractChecks), so a host ruleset can require them. The
+# boilerplate-only jobs (UnitTests steps, UpstreamGate, ConsumerMatrix) are
+# inert in a project: they test the boilerplate's own checkout and skip here.
 
 name: Unit Tests
 run-name: ${{ github.actor }} triggered Unit Tests on ${{ github.ref_name }}
