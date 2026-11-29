@@ -241,6 +241,27 @@ git_strategy:
           push it directly; the maintainer's admin credential is on the bypass list and
           pushes main directly (standing authorization, owner decision 2026-11-20). Both
           sides are correct on purpose.
+      - field: main.merge_mode
+        enforced: allow_auto_merge false
+        accepted: 2026-11-29
+        reason: >
+          Temporary. The host is not configured for merge_mode auto yet: the conductor
+          applies that host write right after this rollout. Remove this entry when
+          `bun run git:policy verify` reports it STALE.
+      - field: main.required_checks
+        enforced: no required status checks
+        accepted: 2026-11-29
+        reason: >
+          Temporary. The host does not require edd/evidence or the contract's CI checks
+          yet: the conductor applies that host write right after this rollout. Remove
+          this entry when `bun run git:policy verify` reports it STALE.
+      - field: repo.allowed_merge_methods
+        enforced: allow_merge_commit true, allow_squash_merge true, allow_rebase_merge true
+        accepted: 2026-11-29
+        reason: >
+          Temporary. The repository still allows squash and rebase merges next to the
+          declared merge-commit: the conductor applies that host write right after this
+          rollout. Remove this entry when `bun run git:policy verify` reports it STALE.
   branch_prefixes:
     precedence: [feat, fix, refactor, test, docs, chore]
     naming_with_key: '{prefix}/{ISSUE-KEY}-{kebab-slug}'
