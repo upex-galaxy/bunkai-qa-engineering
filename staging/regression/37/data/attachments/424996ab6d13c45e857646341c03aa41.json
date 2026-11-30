@@ -1,0 +1,30 @@
+{
+  "kpis": {
+    "ac_bound": 2,
+    "ac_total": 2,
+    "ac_executed": 0,
+    "modules_total": 2,
+    "modules_fully_covered": 0
+  },
+  "modules": [
+    {
+      "status": "not_run",
+      "ac_total": 1,
+      "module_id": "f2689aca-d8e0-429c-96ed-25e91a09dabc",
+      "ac_not_run": 1,
+      "ac_executed": 0,
+      "module_name": "Row 1 none skipped",
+      "ac_uncovered": 0
+    },
+    {
+      "status": "not_run",
+      "ac_total": 1,
+      "module_id": "1900b601-fb3a-4dd3-a0be-1b54bb5f6219",
+      "ac_not_run": 1,
+      "ac_executed": 0,
+      "module_name": "Row 2 none blocked",
+      "ac_uncovered": 0
+    }
+  ],
+  "no_coverage": []
+}

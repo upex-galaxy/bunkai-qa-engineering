@@ -1,0 +1,38 @@
+{
+  "atc": {
+    "id": "c2b03a7b-cdc4-46aa-8466-1d2280626572",
+    "slug": "row-6-passed-skipped/atc-cf41f2cd",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "dcc54b84-72cf-4a51-91d6-2eed102f4307",
+        "content": "Exercise the bound acceptance criteria",
+        "expected": null,
+        "position": 1,
+        "input_data": null
+      }
+    ],
+    "title": "ATC for row 6: passed then skipped",
+    "status": "unrun",
+    "version": 1,
+    "priority": null,
+    "module_id": "542286f3-9759-4f7b-985d-efaab4b379e6",
+    "technique": null,
+    "assertions": [
+      {
+        "id": "0cb8040f-341b-4dac-85df-790d08e14b11",
+        "content": "The bound acceptance criteria hold",
+        "position": 1
+      }
+    ],
+    "created_at": "2026-11-30T06:21:39.324323+00:00",
+    "project_id": "0b5ead66-7163-4b2b-a7f2-97d7a73684c1",
+    "updated_at": "2026-11-30T06:21:39.324323+00:00",
+    "archived_at": null,
+    "user_story_id": "dff3d676-b9c4-4c2c-8c94-685bce43b670",
+    "acceptance_criterion_ids": [
+      "a7d480db-cf36-4af9-a95a-274ebc86996a"
+    ]
+  }
+}

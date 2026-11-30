@@ -1,0 +1,45 @@
+{
+  "atc": {
+    "id": "f7e60cf1-3c91-4a4b-b015-6afc339279ea",
+    "slug": "module-a/atc-e28084b2",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "f0dd5673-ad6d-4a1b-a576-36b788717c0f",
+        "content": "Defendo ocer tolero tergum astrum iusto amor solitudo celebrer.",
+        "expected": null,
+        "position": 1,
+        "input_data": null
+      },
+      {
+        "id": "9d38a4df-2f6e-4657-8b0f-7dd766204e97",
+        "content": "Caritas consuasor cum eveniet.",
+        "expected": null,
+        "position": 2,
+        "input_data": null
+      }
+    ],
+    "title": "Regression create z6dtugxcnp",
+    "status": "unrun",
+    "version": 1,
+    "priority": null,
+    "module_id": "d8a99118-d82d-4416-ac54-53b65953f75d",
+    "technique": null,
+    "assertions": [
+      {
+        "id": "a58df3cd-bcb5-4161-a971-c6a49abf86f5",
+        "content": "Tibi assentator alveus solum vel ulciscor.",
+        "position": 1
+      }
+    ],
+    "created_at": "2026-11-30T06:20:56.611588+00:00",
+    "project_id": "7572e563-a6e8-436d-93d1-8a78ecc79aed",
+    "updated_at": "2026-11-30T06:20:56.611588+00:00",
+    "archived_at": null,
+    "user_story_id": "abede008-b9db-4f19-b328-90f7e23e20a2",
+    "acceptance_criterion_ids": [
+      "80523dcb-2be2-42db-9a66-470928d1815c"
+    ]
+  }
+}

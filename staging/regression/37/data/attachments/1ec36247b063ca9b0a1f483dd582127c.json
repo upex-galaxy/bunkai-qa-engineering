@@ -1,0 +1,41 @@
+{
+  "atc": {
+    "id": "f7e60cf1-3c91-4a4b-b015-6afc339279ea",
+    "slug": "module-a/atc-e28084b2",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "1a4aa4c7-ffa0-4015-a3de-3a6584f62640",
+        "content": "Utrum contego suffoco defungo.",
+        "expected": null,
+        "position": 1,
+        "input_data": null
+      }
+    ],
+    "title": "Regression update x0hh3a2x5w",
+    "status": "unrun",
+    "version": 2,
+    "priority": null,
+    "module_id": "d8a99118-d82d-4416-ac54-53b65953f75d",
+    "technique": null,
+    "assertions": [
+      {
+        "id": "2f0f59f6-2008-464d-bc87-e5fe05af4b27",
+        "content": "Bibo cogito depromo auditor veritatis pecto terebro.",
+        "position": 1
+      }
+    ],
+    "created_at": "2026-11-30T06:20:56.611588+00:00",
+    "project_id": "7572e563-a6e8-436d-93d1-8a78ecc79aed",
+    "updated_at": "2026-11-30T06:20:57.013822+00:00",
+    "archived_at": null,
+    "user_story_id": "abede008-b9db-4f19-b328-90f7e23e20a2",
+    "acceptance_criterion_ids": [
+      "80523dcb-2be2-42db-9a66-470928d1815c"
+    ]
+  },
+  "version": 2,
+  "affected_test_count": 0,
+  "affected_archived_test_count": 0
+}

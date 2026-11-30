@@ -1,0 +1,38 @@
+{
+  "atc": {
+    "id": "c1a9eb82-dcb5-40d6-933d-4b885871b38e",
+    "slug": "row-3-none-pending/atc-fa808964",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "1e067221-8bc1-4254-a880-de160edd1649",
+        "content": "Exercise the bound acceptance criteria",
+        "expected": null,
+        "position": 1,
+        "input_data": null
+      }
+    ],
+    "title": "ATC for row 3: none then pending",
+    "status": "unrun",
+    "version": 1,
+    "priority": null,
+    "module_id": "7a85a079-09a5-4775-b73b-0b9dda4edf1a",
+    "technique": null,
+    "assertions": [
+      {
+        "id": "f2a44e1e-7a32-464b-b18f-939691c67eb3",
+        "content": "The bound acceptance criteria hold",
+        "position": 1
+      }
+    ],
+    "created_at": "2026-11-30T06:21:31.03455+00:00",
+    "project_id": "0b5ead66-7163-4b2b-a7f2-97d7a73684c1",
+    "updated_at": "2026-11-30T06:21:31.03455+00:00",
+    "archived_at": null,
+    "user_story_id": "786bdb6d-e9e5-4066-8ae8-17caf38e8512",
+    "acceptance_criterion_ids": [
+      "6ff8ae0a-e818-4a29-a8d1-1dae4ba187e6"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "ATC for row 2: none then blocked",
+  "module_id": "1900b601-fb3a-4dd3-a0be-1b54bb5f6219",
+  "user_story_id": "7f864191-1fa1-48f3-b2ce-016b0728d364",
+  "acceptance_criterion_ids": [
+    "470b155f-0997-4644-a5f1-00a205798fa9"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Exercise the bound acceptance criteria"
+    }
+  ],
+  "assertions": [
+    {
+      "content": "The bound acceptance criteria hold"
+    }
+  ]
+}

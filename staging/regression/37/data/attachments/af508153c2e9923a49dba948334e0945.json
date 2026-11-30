@@ -1,0 +1,20 @@
+{
+  "title": "ATC for row 5: none then failed",
+  "module_id": "c47199dc-65b4-4cca-9e23-656b3f6c6705",
+  "user_story_id": "defeb29d-bc8a-4474-892c-ae6a5c1fbca7",
+  "acceptance_criterion_ids": [
+    "8f737d4f-ed86-46e4-9c44-f98261527572"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Exercise the bound acceptance criteria"
+    }
+  ],
+  "assertions": [
+    {
+      "content": "The bound acceptance criteria hold"
+    }
+  ]
+}

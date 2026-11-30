@@ -1,0 +1,12 @@
+{
+  "acceptance_criterion": {
+    "id": "cb21cd85-9c31-4253-acb3-e43dad164dbd",
+    "title": "Acceptance criterion 42",
+    "position": 41,
+    "created_at": "2026-11-30T06:21:05.23042+00:00",
+    "archived_at": null,
+    "description": null,
+    "user_story_id": "b3ca18d7-ccfc-4726-8df2-dcfbb031b191",
+    "archive_batch_id": null
+  }
+}
