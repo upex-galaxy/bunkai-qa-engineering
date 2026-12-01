@@ -1,0 +1,24 @@
+{
+  "user": {
+    "id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+    "email": "bunkai-auto-owner-ec8c39@delgri.resend.app"
+  },
+  "session": {
+    "access_token": "***",
+    "refresh_token": "***",
+    "expires_at": 1796138720,
+    "token_type": "***"
+  },
+  "pat": {
+    "token": "***",
+    "id": "82017a8d-7689-4bc1-8956-9b3364893361",
+    "name": "cli-signin",
+    "scopes": [
+      "atc:read",
+      "atc:write",
+      "run:execute"
+    ],
+    "expires_at": null
+  },
+  "warning": "Store the PAT token now — it cannot be retrieved later."
+}

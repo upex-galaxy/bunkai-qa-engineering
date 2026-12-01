@@ -1,0 +1,20 @@
+{
+  "title": "ATC for row 7: skipped then passed",
+  "module_id": "475c3f6d-fcbd-40dd-b551-ac8bb321dff5",
+  "user_story_id": "8002bf89-2e06-4a95-9375-b163afbe0a7c",
+  "acceptance_criterion_ids": [
+    "8a334464-741d-4a49-9896-d15087a4b85a"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Exercise the bound acceptance criteria"
+    }
+  ],
+  "assertions": [
+    {
+      "content": "The bound acceptance criteria hold"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "ATC for row 3: none then pending",
+  "module_id": "78a25526-9d8a-4517-92d0-789a7790808f",
+  "user_story_id": "ce2600d9-1096-4844-a297-b3ac579ef83f",
+  "acceptance_criterion_ids": [
+    "1da2d571-34f5-4774-a46f-9b94cbc503a2"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Exercise the bound acceptance criteria"
+    }
+  ],
+  "assertions": [
+    {
+      "content": "The bound acceptance criteria hold"
+    }
+  ]
+}

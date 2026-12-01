@@ -1,0 +1,17 @@
+
+============================================================
+KATA Architecture - Global Teardown
+============================================================
+
+ATC Coverage:
+   6 unique ATC tracked (7 total executions)
+   ✅ Passed: 5 | ❌ Failed: 1 | ⏭️ Skipped: 0
+
+[SKIP] TMS sync disabled (set AUTO_SYNC=true to enable)
+
+[CLEANUP] Revoking 2 PAT(s) minted by this run...
+
+============================================================
+[OK] Global teardown complete
+============================================================
+

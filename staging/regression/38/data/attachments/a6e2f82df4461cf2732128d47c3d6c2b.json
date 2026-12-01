@@ -1,0 +1,18 @@
+{
+  "title": "Regression update mb6utsh34e",
+  "acceptance_criterion_ids": [
+    "80523dcb-2be2-42db-9a66-470928d1815c"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Advoco cunae arbitro quas utor."
+    }
+  ],
+  "assertions": [
+    {
+      "content": "Tristis bonus adversus delectatio vicissitudo virga."
+    }
+  ]
+}
