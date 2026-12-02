@@ -1,0 +1,12 @@
+{
+  "module": {
+    "id": "cf0683a4-d108-4b37-88ac-8c0f9d6936a8",
+    "project_id": "86b74967-a257-4b42-b945-b6b563505f4b",
+    "parent_module_id": null,
+    "path": "coverage-kpi-rounding",
+    "name": "Coverage KPI rounding",
+    "position": 0,
+    "description": null,
+    "created_at": "2026-12-02T20:13:44.974513+00:00"
+  }
+}

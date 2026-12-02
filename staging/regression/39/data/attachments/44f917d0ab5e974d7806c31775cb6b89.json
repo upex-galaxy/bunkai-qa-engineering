@@ -1,0 +1,45 @@
+{
+  "atc": {
+    "id": "179264ac-dd26-44c5-9435-833350c4dab2",
+    "slug": "module-a/atc-aee676d7",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "bb80c907-df13-40d8-82ff-1a6bf9a52b5a",
+        "content": "Apparatus sequi tametsi dolor.",
+        "expected": null,
+        "position": 1,
+        "input_data": null
+      },
+      {
+        "id": "7c60600e-b8ca-4f8e-b533-9ed2bf79e029",
+        "content": "Coniuratio ater trans urbanus tam vorago cupressus.",
+        "expected": null,
+        "position": 2,
+        "input_data": null
+      }
+    ],
+    "title": "Regression create ukxsu4a1y0",
+    "status": "unrun",
+    "version": 1,
+    "priority": null,
+    "module_id": "d8a99118-d82d-4416-ac54-53b65953f75d",
+    "technique": null,
+    "assertions": [
+      {
+        "id": "f96b4b65-e76c-4a7a-b613-1a4895ad5253",
+        "content": "Denique curatio voveo apto assentator.",
+        "position": 1
+      }
+    ],
+    "created_at": "2026-12-02T20:13:40.659526+00:00",
+    "project_id": "7572e563-a6e8-436d-93d1-8a78ecc79aed",
+    "updated_at": "2026-12-02T20:13:40.659526+00:00",
+    "archived_at": null,
+    "user_story_id": "abede008-b9db-4f19-b328-90f7e23e20a2",
+    "acceptance_criterion_ids": [
+      "80523dcb-2be2-42db-9a66-470928d1815c"
+    ]
+  }
+}

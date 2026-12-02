@@ -1,0 +1,55 @@
+{
+  "run": {
+    "id": "8115034f-1f96-49da-9719-fd2535b7ffc0",
+    "atcs": [
+      {
+        "id": "776b12e8-917e-40b6-bf63-b7c5fc82ee7d",
+        "steps": [
+          {
+            "id": "4ecc98a3-0125-4360-bc6a-5ab81dbaf631",
+            "note": null,
+            "status": "pending",
+            "content": "Exercise the bound acceptance criteria",
+            "expected": null,
+            "position": 1,
+            "input_data": null,
+            "atc_step_id": "5a13fe8c-0a90-4845-8186-cf9ed87bcddb",
+            "executed_at": null,
+            "evidence_url": null
+          }
+        ],
+        "atc_id": "f79310be-b661-4557-9e8d-6a06627247d0",
+        "status": "pending",
+        "position": 1,
+        "atc_title": "ATC B (criterion 200)"
+      }
+    ],
+    "branch": null,
+    "commit": null,
+    "report": null,
+    "status": "running",
+    "test_id": "ec2f1529-90d6-479b-a98f-7b3133dd9132",
+    "version": 1,
+    "replayed": false,
+    "atc_count": 1,
+    "module_id": "cf0683a4-d108-4b37-88ac-8c0f9d6936a8",
+    "created_at": "2026-12-02T20:14:01.809778+00:00",
+    "project_id": "86b74967-a257-4b42-b945-b6b563505f4b",
+    "started_at": "2026-12-02T20:14:01.809778+00:00",
+    "step_count": 1,
+    "test_title": "qa sandbox test f79310be",
+    "updated_at": "2026-12-02T20:14:01.809778+00:00",
+    "finished_at": null,
+    "module_name": "Coverage KPI rounding",
+    "abort_reason": null,
+    "pipeline_url": null,
+    "workspace_id": "f80ae8fc-97b8-4a86-8c67-c60c596759c0",
+    "evidence_urls": [],
+    "executor_mode": "human",
+    "executor_name": "cli-signin",
+    "pipeline_name": null,
+    "environment_id": "4793b005-8926-49a0-902b-a72b2a3d9979",
+    "environment_name": "staging",
+    "executor_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4"
+  }
+}

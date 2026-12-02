@@ -1,0 +1,30 @@
+{
+  "kpis": {
+    "ac_bound": 200,
+    "ac_total": 201,
+    "ac_executed": 0,
+    "modules_total": 1,
+    "modules_fully_covered": 0
+  },
+  "modules": [
+    {
+      "status": "uncovered",
+      "ac_total": 201,
+      "module_id": "cf0683a4-d108-4b37-88ac-8c0f9d6936a8",
+      "ac_not_run": 200,
+      "ac_executed": 0,
+      "module_name": "Coverage KPI rounding",
+      "ac_uncovered": 1
+    }
+  ],
+  "no_coverage": [
+    {
+      "ac_id": "b9aff119-1a33-4c29-a0bc-3bad05040bb9",
+      "ac_title": "Acceptance criterion 1",
+      "module_id": "cf0683a4-d108-4b37-88ac-8c0f9d6936a8",
+      "module_name": "Coverage KPI rounding",
+      "user_story_id": "3c209c44-0173-4e43-81cf-014253d26ba4",
+      "user_story_title": "Coverage KPI rounding story"
+    }
+  ]
+}

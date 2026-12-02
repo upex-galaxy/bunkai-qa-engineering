@@ -1,0 +1,20 @@
+{
+  "title": "ATC B (criterion 200)",
+  "module_id": "cf0683a4-d108-4b37-88ac-8c0f9d6936a8",
+  "user_story_id": "3c209c44-0173-4e43-81cf-014253d26ba4",
+  "acceptance_criterion_ids": [
+    "58bedcca-d6ea-43ab-90ac-fd7719af7f31"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Exercise the bound acceptance criteria"
+    }
+  ],
+  "assertions": [
+    {
+      "content": "The bound acceptance criteria hold"
+    }
+  ]
+}

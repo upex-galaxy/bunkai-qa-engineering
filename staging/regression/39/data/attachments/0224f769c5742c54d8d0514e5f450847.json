@@ -1,0 +1,18 @@
+{
+  "title": "Regression update 5a7y4c3d4r",
+  "acceptance_criterion_ids": [
+    "80523dcb-2be2-42db-9a66-470928d1815c"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Bellicus perspiciatis tam."
+    }
+  ],
+  "assertions": [
+    {
+      "content": "Sodalitas crux canis contabesco aetas copia quis."
+    }
+  ]
+}

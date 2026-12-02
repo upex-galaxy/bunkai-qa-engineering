@@ -1,0 +1,21 @@
+{
+  "kpis": {
+    "ac_bound": 201,
+    "ac_total": 201,
+    "ac_executed": 201,
+    "modules_total": 1,
+    "modules_fully_covered": 1
+  },
+  "modules": [
+    {
+      "status": "fully_covered",
+      "ac_total": 201,
+      "module_id": "cf0683a4-d108-4b37-88ac-8c0f9d6936a8",
+      "ac_not_run": 0,
+      "ac_executed": 201,
+      "module_name": "Coverage KPI rounding",
+      "ac_uncovered": 0
+    }
+  ],
+  "no_coverage": []
+}
