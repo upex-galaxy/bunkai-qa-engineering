@@ -10,6 +10,8 @@
  */
 
 import type { TestAtc, TestCredentials, TestUser } from '@data/types';
+import type { MilestoneCreateBody } from '@schemas/milestone.types';
+import type { TestPlanCreateBody } from '@schemas/project.types';
 
 import { faker } from '@faker-js/faker';
 
@@ -97,6 +99,23 @@ export class DataFactory {
 
   static createSentence(): string {
     return faker.lorem.sentence();
+  }
+
+  static futureDate(days: number): string {
+    return new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+  }
+
+  static milestoneBody(overrides: Partial<MilestoneCreateBody> = {}): MilestoneCreateBody {
+    return {
+      name: `qa mil ${this.createSlug(8)}`,
+      target_date: this.futureDate(30),
+      description: faker.lorem.sentence(),
+      ...overrides,
+    };
+  }
+
+  static testPlanBody(): TestPlanCreateBody {
+    return { name: `qa plan ${this.createSlug(8)}` };
   }
 }
 

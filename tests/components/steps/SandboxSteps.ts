@@ -35,6 +35,7 @@ export interface Sandbox {
   workspaceId: string
   projectId: string
   environmentId: string
+  projectSlug: string
 }
 
 export class SandboxSteps extends TestContext {
@@ -58,7 +59,7 @@ export class SandboxSteps extends TestContext {
     try {
       const project = await this.api.workspace.createProject(workspace.id, `qa sandbox ${label}`);
       const environmentId = await this.api.project.createEnvironment(project.id, 'staging');
-      return { workspaceId: workspace.id, projectId: project.id, environmentId };
+      return { workspaceId: workspace.id, projectId: project.id, environmentId, projectSlug: project.slug };
     }
     catch (error) {
       await this.deleteThroughSession(workspace.id).catch((cleanupError: unknown) =>
