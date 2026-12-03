@@ -7,14 +7,11 @@ test.describe('BK-1899: Restore a Milestone', { tag: ['@regression'] }, () => {
   let sandbox: Sandbox;
 
   test.beforeAll(async ({ api }) => {
-    // The saved Bearer can be revoked by an earlier run; the browser session cookie authenticates instead.
-    api.clearAuthToken();
-    sandbox = await new SandboxSteps(api).open('mil-restore');
+    sandbox = await new SandboxSteps(api).withCookieAuth().open('mil-restore');
   });
 
   test.afterAll(async ({ api }) => {
-    api.clearAuthToken();
-    await new SandboxSteps(api).close(sandbox);
+    await new SandboxSteps(api).withCookieAuth().close(sandbox);
   });
 
   test.beforeEach(async ({ test: kata }) => {
@@ -38,6 +35,6 @@ test.describe('BK-1899: Restore a Milestone', { tag: ['@regression'] }, () => {
     const restored = (await kata.api.milestone.listMilestones(sandbox.projectId, false)).find(item => item.id === milestone.id);
     expect(restored).toMatchObject({ name: original.name, target_date: original.target_date, description: original.description, archived_at: null });
     await kata.ui.milestones.gotoList({ projectSlug: sandbox.projectSlug, archived: false });
-    await expect(kata.page.getByTestId(`milestone-row-${milestone.id}`)).toBeVisible();
+    await kata.ui.milestones.expectMilestoneListed(milestone.id);
   });
 });

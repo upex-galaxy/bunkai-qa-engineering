@@ -43,6 +43,12 @@ export class SandboxSteps extends TestContext {
     super();
   }
 
+  // The saved Bearer can be revoked by an earlier run, so the session cookie has to authenticate instead.
+  withCookieAuth(): this {
+    this.api.clearAuthToken();
+    return this;
+  }
+
   /**
    * Open a sandbox: a fresh workspace, one project and one run environment.
    * If the project or the environment cannot be created, the half-built

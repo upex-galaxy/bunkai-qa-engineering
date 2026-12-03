@@ -21,6 +21,10 @@ export class MilestoneApi extends ApiBase {
     super(options);
   }
 
+  private plansEndpoint(milestone: Milestone): string {
+    return `/projects/${milestone.project_id}/milestones/${milestone.id}/plans`;
+  }
+
   @step
   async createMilestone(projectId: string, body: MilestoneCreateBody): Promise<Milestone> {
     const [response, parsed] = await this.apiPOST<MilestoneCreateResponse, MilestoneCreateBody>(
@@ -58,34 +62,31 @@ export class MilestoneApi extends ApiBase {
   }
 
   @atc('BK-2040')
-  async refuseEditOfArchivedMilestone(args: { milestone: Milestone, edit: MilestoneUpdateBody }): Promise<[APIResponse, MilestoneErrorEnvelope]> {
-    const [response, body] = await this.apiPATCH<MilestoneErrorEnvelope, MilestoneUpdateBody>(
+  async refuseEditOfArchivedMilestone(args: { milestone: Milestone, edit: MilestoneUpdateBody }): Promise<[APIResponse, MilestoneErrorEnvelope, MilestoneUpdateBody]> {
+    const [response, body, sent] = await this.apiPATCH<MilestoneErrorEnvelope, MilestoneUpdateBody>(
       `/milestones/${args.milestone.id}`,
       args.edit,
     );
     expect(response.status()).toBe(409);
     expect(body.error.details?.reason).toBe('milestone_archived');
-    return [response, body];
+    return [response, body, sent];
   }
 
   @atc('BK-2041')
-  async refuseAttachOrDetachOnArchivedMilestone(args: { milestone: Milestone, operation: 'attach' | 'detach', planId: string }): Promise<[APIResponse, MilestoneErrorEnvelope]> {
-    const [response, body] = args.operation === 'attach'
+  async refuseAttachOrDetachOnArchivedMilestone(args: { milestone: Milestone, operation: 'attach' | 'detach', planId: string }): Promise<[APIResponse, MilestoneErrorEnvelope, MilestoneAttachPlansBody | undefined]> {
+    const [response, body, sent] = args.operation === 'attach'
       ? await this.apiPOST<MilestoneErrorEnvelope, MilestoneAttachPlansBody>(this.plansEndpoint(args.milestone), { test_plan_ids: [args.planId] })
-      : await this.apiDELETE<MilestoneErrorEnvelope>(`${this.plansEndpoint(args.milestone)}/${args.planId}`);
+      : [...await this.apiDELETE<MilestoneErrorEnvelope>(`${this.plansEndpoint(args.milestone)}/${args.planId}`), undefined] as const;
     expect(response.status()).toBe(409);
     expect(body.error.details?.reason).toBe('milestone_archived');
-    return [response, body];
+    return [response, body, sent];
   }
 
   @atc('BK-2048')
-  async refuseViewerArchiveOrRestore(args: { milestoneId: string, operation: 'archive' | 'restore' }): Promise<[APIResponse, MilestoneErrorEnvelope]> {
-    const [response, body] = await this.apiPOST<MilestoneErrorEnvelope>(`/milestones/${args.milestoneId}/${args.operation}`, {});
+  async refuseViewerArchiveOrRestore(args: { milestoneId: string, operation: 'archive' | 'restore' }): Promise<[APIResponse, MilestoneErrorEnvelope, Record<string, never>]> {
+    const [response, body, sent] = await this.apiPOST<MilestoneErrorEnvelope, Record<string, never>>(`/milestones/${args.milestoneId}/${args.operation}`, {});
     expect(response.status()).toBe(403);
-    return [response, body];
-  }
-
-  private plansEndpoint(milestone: Milestone): string {
-    return `/projects/${milestone.project_id}/milestones/${milestone.id}/plans`;
+    expect(body.error.details?.reason).toBe('forbidden_role');
+    return [response, body, sent];
   }
 }

@@ -7,14 +7,11 @@ test.describe('BK-1899: Archive a Milestone', { tag: ['@regression'] }, () => {
   let sandbox: Sandbox;
 
   test.beforeAll(async ({ api }) => {
-    // The saved Bearer can be revoked by an earlier run; the browser session cookie authenticates instead.
-    api.clearAuthToken();
-    sandbox = await new SandboxSteps(api).open('mil-archive');
+    sandbox = await new SandboxSteps(api).withCookieAuth().open('mil-archive');
   });
 
   test.afterAll(async ({ api }) => {
-    api.clearAuthToken();
-    await new SandboxSteps(api).close(sandbox);
+    await new SandboxSteps(api).withCookieAuth().close(sandbox);
   });
 
   test.beforeEach(async ({ test: kata }) => {
