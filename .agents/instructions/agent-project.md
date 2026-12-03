@@ -29,7 +29,15 @@ Owner decisions of 2026-12-02. Values live in `.agents/project.yaml` under `test
 - **Account addresses**: every test account an agent creates uses an address matching `testing.test_accounts.address_pattern`, and its local part follows `testing.test_accounts.naming`. Mail to it lands in the owner's Resend inbox.
 - **Reading the inbox**: use the CLI named by `testing.test_accounts.inbox_cli` (load the `resend-cli` skill first) for confirmation mails, invitations and magic links. Its key is `RESEND_API_KEY`, by name only (Critical Rule #1).
 - **Account lifecycle**: agents create the account per role or suite, register it on staging and invite it into workspaces with the role the test needs; they do not wait for the owner for this. Record its address under `.env` names such as `STAGING_VIEWER_EMAIL`.
-- **Passwords**: the owner types them into `.env`. An agent never generates, reads, prints or stores a password value; a missing one is the owner's to type.
+- **Passwords**: for a synthetic test account it creates, an agent may generate the password straight into `.env` in one shell step (generated and appended without printing), then use it only by name. It never reads, prints, logs or commits a password value. Every other secret is the owner's to type.
+
+## Test documentation: ROI and the regression plan
+
+Owner decisions of 2026-12-02. They apply on top of `test-documentation` and win where the skill says otherwise.
+
+- **Permission tests score ×1.3**: a permission test is one whose assertion is that a role or a read-only state is refused an action. Multiply its ROI by 1.3 before reading the decision band, and write both numbers in the ROI comment (`2.0 x 1.3 (permission) = 2.6`). Verdicts already signed keep their recorded score, and the person still signs every Candidate and Manual.
+- **Regression plan description stays short**: the description of the `RTP:` Test Plan holds its purpose, entry rule and standing notes. Test lists, counts per Story and regression flows stay out of it, because membership lives in the Test Plan and in each Test's links.
+- **Regression flows go in a comment**: one comment per Story on the `RTP:` Test Plan, naming each flow, its level, its member Test keys and the shared component.
 
 ## Git Strategy (this repository)
 
