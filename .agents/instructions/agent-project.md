@@ -52,7 +52,7 @@ Overrides of the generic table in `agent-git.md` (§11) for this repo:
 | `main` | Always, protected | Production. Holds confirmed tests (protected by rulesets + required checks). Only long-lived branch. |
 | `test/<module>-suite` | Ephemeral | Per-suite integration trunk cut off `main`. Every ticket branches FROM the trunk and PRs INTO it. |
 
-**Push policy** (Rule #5): `git_strategy.policy.direct_push_to_protected` is `confirm` here: ask explicit user confirmation before EVERY push to `main`. The standing admin bypass below is not standing authorization to push without asking.
+**Push policy** (Rule #5): before any direct push to `main`, resolve `git_strategy.policy.direct_push_to_protected` in `.agents/project.yaml`.
 
 ### Accepted divergence: declared policy vs enforced ruleset
 
@@ -162,7 +162,7 @@ Code, test, and framework changes follow the **`sdet`** strategy declared in `.a
 
 On top of that, this project carries one standing exception for non-code maintenance:
 
-- **Docs, `.context/` files, `AGENTS.md`, `README.md`, `.agents/` config, skill prose, and other non-code maintenance** → repo owner (`saiotest` / Ely) pushes directly to `main` (compatible with `policy.direct_push_to_protected: confirm` + `admin_bypass: true`).
+- **Docs, `.context/` files, `AGENTS.md`, `README.md`, `.agents/` config, skill prose, and other non-code maintenance** → repo owner (`saiotest` / Ely) pushes directly to `main`, gated by `git_strategy.policy.direct_push_to_protected` and `policy.admin_bypass` in `.agents/project.yaml`.
 - **Code, test code, framework changes** (`tests/`, `api/`, `cli/`, `scripts/`, `config/`, KATA bases, fixtures, OpenAPI pipeline) → always via the sdet trunk + PR flow, never a direct push.
 
 When the change type is ambiguous, default to branch + PR. `/git-flow-master` enforces this split automatically (auto-detects from changed paths and proposes the right route).
