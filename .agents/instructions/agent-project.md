@@ -21,9 +21,19 @@ One row per skill this project authored: the `<aspect>-context` skills `project-
 
 **WORKER LAUNCH = JITSO**: start every conductor or worker session with `jitso launch` from a build in `jitso/builds/` (`jitso build list` shows the launchable ones), never with `orca orchestration worker-start`, `orca agent launch`, `orca terminal create --command <harness>` or a bare `claude`. Preview each launch with `--dry-run` first. Fleet mode takes `--run <run>` and no `--task`: JITSO creates the Orca Task from the brief. The guard `jitso hook guard`, registered in `.claude/settings.json`, denies the direct verbs. This replaces only the launch step of `agent-orchestration`; everything else in that skill still applies. Flags, briefs and the launch card: the `jitso` skill. (binding: `/framework-development` mode `instructions` for any edit)
 
+## Test accounts and execution environment
+
+Owner decisions of 2026-12-02. Values live in `.agents/project.yaml` under `testing.test_accounts` and `testing.execution_env`; this section holds only the rules.
+
+- **Execution env**: tests run against `testing.execution_env` only. While `testing.start_local` is `false`, never start the app on localhost (no `bun dev`, no local server) and skip any "validate on local AND staging" step, including the sdet runbook's local gate. Evidence and Rule #7 checks run against staging.
+- **Account addresses**: every test account an agent creates uses an address matching `testing.test_accounts.address_pattern`, and its local part follows `testing.test_accounts.naming`. Mail to it lands in the owner's Resend inbox.
+- **Reading the inbox**: use the CLI named by `testing.test_accounts.inbox_cli` (load the `resend-cli` skill first) for confirmation mails, invitations and magic links. Its key is `RESEND_API_KEY`, by name only (Critical Rule #1).
+- **Account lifecycle**: agents create the account per role or suite, register it on staging and invite it into workspaces with the role the test needs; they do not wait for the owner for this. Record its address under `.env` names such as `STAGING_VIEWER_EMAIL`.
+- **Passwords**: the owner types them into `.env`. An agent never generates, reads, prints or stores a password value; a missing one is the owner's to type.
+
 ## Git Strategy (this repository)
 
-This project's `git_strategy.strategy` is **`sdet`** (SDET integration-trunk flow, chosen through Strategy Setup; `meta.strategy_source` is `chosen`, so do not re-offer Strategy Setup unless the user asks to change the strategy). `main` holds confirmed tests; each suite spins up an ephemeral `test/<module>-suite` trunk off `main`; tickets branch from the trunk, validate on local + staging, PR into the trunk (`--no-ff`, never squash), then the trunk syncs with `main` and opens a single final trunk → `main` PR, and is deleted. No long-lived `staging` branch (`git_strategy.branches.integration: null`; do not assume one on `origin`). Full runbook: `.agents/skills/git-flow-master/references/sdet-integration-trunk.md`. (binding: `/git-flow-master`)
+This project's `git_strategy.strategy` is **`sdet`** (SDET integration-trunk flow, chosen through Strategy Setup; `meta.strategy_source` is `chosen`, so do not re-offer Strategy Setup unless the user asks to change the strategy). `main` holds confirmed tests; each suite spins up an ephemeral `test/<module>-suite` trunk off `main`; tickets branch from the trunk, validate on staging only (`testing.execution_env`; the runbook's local gate does not apply here, see "Test accounts and execution environment"), PR into the trunk (`--no-ff`, never squash), then the trunk syncs with `main` and opens a single final trunk → `main` PR, and is deleted. No long-lived `staging` branch (`git_strategy.branches.integration: null`; do not assume one on `origin`). Full runbook: `.agents/skills/git-flow-master/references/sdet-integration-trunk.md`. (binding: `/git-flow-master`)
 
 <!-- git-flow-master:strategy:sdet -->
 

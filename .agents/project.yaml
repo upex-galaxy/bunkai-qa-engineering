@@ -42,6 +42,16 @@ testing:
   # `.agents/skills/sprint-testing/SKILL.md` §"Which stage creates the TCs".
   # Read as {{TC_CREATION_STAGE}}; unset or unrecognized is treated as `auto`.
   tc_creation_stage: auto
+  # Test-account management. Read directly by skills (not {{VAR}} tokens). Binding rules:
+  # .agents/instructions/agent-project.md "Test accounts and execution environment".
+  test_accounts:
+    inbox_domain: delgri.resend.app # Resend inbound domain; mail to <tag>@<domain> lands in the owner's Resend inbox (e.g. inbox.example.app)
+    address_pattern: '<tag>@delgri.resend.app' # any tag before @ works (e.g. '<tag>@inbox.example.app')
+    inbox_cli: resend # CLI that reads that inbox (confirmation mails, invitations, magic links); API key in RESEND_API_KEY, by name only (e.g. resend)
+    naming: 'bunkai-auto-<role>-<6hex>' # local part of every agent-created account (e.g. 'proj-auto-<role>-<6hex>')
+  # Where tests run. Staging only: agents never start a local server (it costs the owner RAM and disk).
+  execution_env: staging # the only environment tests run against in this project (e.g. staging)
+  start_local: false # true lets an agent start the app on localhost; false forbids it (e.g. false)
   # Agentic browser sessions (`/playwright-cli`). Canon:
   # .agents/skills/agentic-qa-core/references/browser-sessions.md
   browser:
