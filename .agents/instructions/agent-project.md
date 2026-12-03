@@ -29,7 +29,7 @@ Owner decisions of 2026-12-02. Values live in `.agents/project.yaml` under `test
 - **Account addresses**: every test account an agent creates uses an address matching `testing.test_accounts.address_pattern`, and its local part follows `testing.test_accounts.naming`. Mail to it lands in the owner's Resend inbox.
 - **Reading the inbox**: use the CLI named by `testing.test_accounts.inbox_cli` (load the `resend-cli` skill first) for confirmation mails, invitations and magic links. Its key is `RESEND_API_KEY`, by name only (Critical Rule #1).
 - **Account lifecycle**: agents create the account per role or suite, register it on staging and invite it into workspaces with the role the test needs; they do not wait for the owner for this. Record its address under `.env` names such as `STAGING_VIEWER_EMAIL`.
-- **Passwords**: the owner types them into `.env`. An agent never generates, reads, prints or stores a password value; a missing one is the owner's to type.
+- **Passwords**: for a synthetic test account it creates, an agent may generate the password straight into `.env` in one shell step (generated and appended without printing), then use it only by name. It never reads, prints, logs or commits a password value. Every other secret is the owner's to type.
 
 ## Test documentation: ROI and the regression plan
 
