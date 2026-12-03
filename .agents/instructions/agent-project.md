@@ -31,6 +31,14 @@ Owner decisions of 2026-12-02. Values live in `.agents/project.yaml` under `test
 - **Account lifecycle**: agents create the account per role or suite, register it on staging and invite it into workspaces with the role the test needs; they do not wait for the owner for this. Record its address under `.env` names such as `STAGING_VIEWER_EMAIL`.
 - **Passwords**: the owner types them into `.env`. An agent never generates, reads, prints or stores a password value; a missing one is the owner's to type.
 
+## Test documentation: ROI and the regression plan
+
+Owner decisions of 2026-12-02. They apply on top of `test-documentation` and win where the skill says otherwise.
+
+- **Permission tests score ×1.3**: a permission test is one whose assertion is that a role or a read-only state is refused an action. Multiply its ROI by 1.3 before reading the decision band, and write both numbers in the ROI comment (`2.0 x 1.3 (permission) = 2.6`). Verdicts already signed keep their recorded score, and the person still signs every Candidate and Manual.
+- **Regression plan description stays short**: the description of the `RTP:` Test Plan holds its purpose, entry rule and standing notes. Test lists, counts per Story and regression flows stay out of it, because membership lives in the Test Plan and in each Test's links.
+- **Regression flows go in a comment**: one comment per Story on the `RTP:` Test Plan, naming each flow, its level, its member Test keys and the shared component.
+
 ## Git Strategy (this repository)
 
 This project's `git_strategy.strategy` is **`sdet`** (SDET integration-trunk flow, chosen through Strategy Setup; `meta.strategy_source` is `chosen`, so do not re-offer Strategy Setup unless the user asks to change the strategy). `main` holds confirmed tests; each suite spins up an ephemeral `test/<module>-suite` trunk off `main`; tickets branch from the trunk, validate on staging only (`testing.execution_env`; the runbook's local gate does not apply here, see "Test accounts and execution environment"), PR into the trunk (`--no-ff`, never squash), then the trunk syncs with `main` and opens a single final trunk → `main` PR, and is deleted. No long-lived `staging` branch (`git_strategy.branches.integration: null`; do not assume one on `origin`). Full runbook: `.agents/skills/git-flow-master/references/sdet-integration-trunk.md`. (binding: `/git-flow-master`)
