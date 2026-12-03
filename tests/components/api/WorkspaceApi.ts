@@ -15,6 +15,7 @@
 
 import type { APIResponse } from '@playwright/test';
 import type {
+  InviteAcceptResponse,
   Project,
   ProjectCreateRequest,
   ProjectCreateResponse,
@@ -22,6 +23,8 @@ import type {
   WorkspaceCreateRequest,
   WorkspaceCreateResponse,
   WorkspaceDeleteResponse,
+  WorkspaceInviteCreateResponse,
+  WorkspaceInviteRole,
   WorkspaceListItem,
   WorkspaceListResponse,
 } from '@schemas/workspace.types';
@@ -78,6 +81,28 @@ export class WorkspaceApi extends ApiBase {
     );
     expect(response.status()).toBe(201);
     return parsed.project;
+  }
+
+  @step
+  async inviteMember(workspaceId: string, invite: { email: string, role: WorkspaceInviteRole }): Promise<string> {
+    // Raw request on purpose: the response carries the invite token, which must not reach the Allure attachments.
+    const response = await this.request.post(this.apiEndpoint(`/workspaces/${workspaceId}/invites`), {
+      headers: { 'Accept': '*/*', 'Idempotency-Key': crypto.randomUUID() },
+      data: invite,
+    });
+    expect(response.status(), `inviting a ${invite.role}`).toBe(201);
+    const parsed = await this.getResponseJsonObject<WorkspaceInviteCreateResponse>(response);
+    return parsed.token;
+  }
+
+  @step
+  async acceptInvite(args: { token: string }): Promise<InviteAcceptResponse> {
+    const response = await this.request.post(this.apiEndpoint('/invites/accept'), {
+      headers: { 'Accept': '*/*', 'Idempotency-Key': crypto.randomUUID() },
+      data: args,
+    });
+    expect(response.status(), 'accepting the invite').toBe(200);
+    return this.getResponseJsonObject<InviteAcceptResponse>(response);
   }
 
   /**

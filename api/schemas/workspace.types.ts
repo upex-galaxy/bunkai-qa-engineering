@@ -33,6 +33,12 @@ export type WorkspaceCoverage = components['schemas']['WorkspaceCoverage'];
 // Endpoint Types
 // ============================================================================
 
+export type WorkspaceInviteCreateResponse = components['schemas']['WorkspaceInviteCreateResponse'];
+
+export type WorkspaceInviteRole = components['schemas']['WorkspaceInvite']['role'];
+
+export type InviteAcceptResponse = components['schemas']['InviteAcceptResponse'];
+
 type CreateWorkspacePath = paths['/api/v1/workspaces']['post'];
 type ListWorkspacesPath = paths['/api/v1/workspaces']['get'];
 type DeleteWorkspacePath = paths['/api/v1/workspaces/{id}']['delete'];
