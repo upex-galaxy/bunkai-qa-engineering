@@ -187,6 +187,15 @@ function readTestUser(): { email: string, password: string } {
   );
 }
 
+function readViewerUser(): { email: string, password: string } {
+  const { email, password } = resolveTestUser('viewer');
+  if (email !== '' && password !== '') { return { email, password }; }
+  const prefix = `${env.current.toUpperCase()}_VIEWER`;
+  const missing = [email === '' ? `${prefix}_EMAIL` : null, password === '' ? `${prefix}_PASSWORD` : null]
+    .filter((n): n is string => n !== null);
+  throw new Error(`Viewer test user for TEST_ENV=${env.current} is not set: ${missing.join(', ')} (values in .env).`);
+}
+
 /**
  * Pre-existing hierarchy the ATC integration specs attach new ATCs to.
  *
@@ -251,6 +260,10 @@ export const config = {
   // Test User (configure in .env). A getter: validated on first read, by name.
   get testUser(): { email: string, password: string } {
     return readTestUser();
+  },
+
+  get viewerUser(): { email: string, password: string } {
+    return readViewerUser();
   },
 
   // Existing project/module/story/AC the ATC specs write into. A getter: validated on first read, by name.

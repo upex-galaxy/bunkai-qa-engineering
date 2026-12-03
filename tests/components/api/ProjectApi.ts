@@ -19,6 +19,8 @@ import type {
   EnvironmentCreateResponse,
   ModuleCreateRequest,
   ModuleCreateResponse,
+  TestPlanCreateBody,
+  TestPlanCreateResponse,
   UserStoryCreateRequest,
   UserStoryCreateResponse,
 } from '@schemas/project.types';
@@ -86,6 +88,16 @@ export class ProjectApi extends ApiBase {
       }
     }
     return ids;
+  }
+
+  @step
+  async createTestPlan(projectId: string, body: TestPlanCreateBody): Promise<string> {
+    const [response, parsed] = await this.apiPOST<TestPlanCreateResponse, TestPlanCreateBody>(
+      `/projects/${projectId}/test-plans`,
+      body,
+    );
+    expect(response.status()).toBe(201);
+    return parsed.test_plan.id;
   }
 
   /** Helper: add a run environment to a project. Returns the environment id. */
