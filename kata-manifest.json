@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-11-29T08:33:44.856Z",
+  "generatedAt": "2026-12-03T02:49:17.745Z",
   "components": {
     "api": [
       {
@@ -60,6 +60,28 @@
         ]
       },
       {
+        "name": "MilestoneApi",
+        "file": "MilestoneApi.ts",
+        "relativePath": "tests/components/api/MilestoneApi.ts",
+        "atcs": [
+          {
+            "id": "BK-2040",
+            "method": "refuseEditOfArchivedMilestone",
+            "line": 64
+          },
+          {
+            "id": "BK-2041",
+            "method": "refuseAttachOrDetachOnArchivedMilestone",
+            "line": 75
+          },
+          {
+            "id": "BK-2048",
+            "method": "refuseViewerArchiveOrRestore",
+            "line": 85
+          }
+        ]
+      },
+      {
         "name": "ProjectApi",
         "file": "ProjectApi.ts",
         "relativePath": "tests/components/api/ProjectApi.ts",
@@ -109,6 +131,23 @@
         ]
       },
       {
+        "name": "MilestonesPage",
+        "file": "MilestonesPage.ts",
+        "relativePath": "tests/components/ui/MilestonesPage.ts",
+        "atcs": [
+          {
+            "id": "BK-2035",
+            "method": "archiveMilestoneFromList",
+            "line": 67
+          },
+          {
+            "id": "BK-2038",
+            "method": "restoreMilestoneFromDetail",
+            "line": 75
+          }
+        ]
+      },
+      {
         "name": "SettingsPage",
         "file": "SettingsPage.ts",
         "relativePath": "tests/components/ui/SettingsPage.ts",
@@ -146,6 +185,14 @@
   },
   "steps": [
     {
+      "name": "OwnerSteps",
+      "file": "OwnerSteps.ts",
+      "relativePath": "tests/components/steps/OwnerSteps.ts",
+      "methods": [
+        "signInOnOwnContext"
+      ]
+    },
+    {
       "name": "SandboxSteps",
       "file": "SandboxSteps.ts",
       "relativePath": "tests/components/steps/SandboxSteps.ts",
@@ -155,13 +202,21 @@
         "createSingleAtcTest",
         "open"
       ]
+    },
+    {
+      "name": "ViewerSteps",
+      "file": "ViewerSteps.ts",
+      "relativePath": "tests/components/steps/ViewerSteps.ts",
+      "methods": [
+        "joinAsViewer"
+      ]
     }
   ],
   "summary": {
-    "totalComponents": 10,
-    "totalATCs": 14,
-    "apiComponents": 7,
-    "uiComponents": 3,
-    "stepsModules": 1
+    "totalComponents": 12,
+    "totalATCs": 19,
+    "apiComponents": 8,
+    "uiComponents": 4,
+    "stepsModules": 3
   }
 }

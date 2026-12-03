@@ -12,6 +12,7 @@
 
 export type * from './atc.types';
 export type * from './auth.types';
+export type * from './milestone.types';
 export type * from './project.types';
 export type * from './run.types';
 export type * from './token.types';

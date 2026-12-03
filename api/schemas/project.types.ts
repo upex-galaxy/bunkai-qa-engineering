@@ -15,7 +15,7 @@
  * NOTE: this facade is the ONLY place allowed to import `@openapi` for this domain.
  */
 
-import type { paths } from '@openapi';
+import type { components, paths } from '@openapi';
 
 // ============================================================================
 // Endpoint Types
@@ -44,6 +44,10 @@ export type AcceptanceCriterionCreateRequest = NonNullable<CreateAcceptanceCrite
 
 /** Create-acceptance-criterion success (201): { acceptance_criterion }. */
 export type AcceptanceCriterionCreateResponse = CreateAcceptanceCriterionPath['responses']['201']['content']['application/json'];
+
+export type TestPlanCreateBody = components['schemas']['TestPlanCreateBody'];
+
+export type TestPlanCreateResponse = components['schemas']['TestPlanCreateResponse'];
 
 /** Create-environment request body. */
 export type EnvironmentCreateRequest = NonNullable<CreateEnvironmentPath['requestBody']>['content']['application/json'];

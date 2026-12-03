@@ -4,6 +4,7 @@ import { ApiBase } from '@api/ApiBase';
 import { AtcApi } from '@api/AtcApi';
 import { AuthApi } from '@api/AuthApi';
 import { CoverageApi } from '@api/CoverageApi';
+import { MilestoneApi } from '@api/MilestoneApi';
 import { ProjectApi } from '@api/ProjectApi';
 import { RunApi } from '@api/RunApi';
 import { TokenApi } from '@api/TokenApi';
@@ -24,6 +25,8 @@ export class ApiFixture extends ApiBase {
 
   readonly coverage: CoverageApi;
 
+  readonly milestone: MilestoneApi;
+
   constructor(options: TestContextOptions) {
     super(options);
 
@@ -34,6 +37,7 @@ export class ApiFixture extends ApiBase {
     this.project = new ProjectApi(options);
     this.run = new RunApi(options);
     this.coverage = new CoverageApi(options);
+    this.milestone = new MilestoneApi(options);
   }
 
   override setAuthToken(token: string) {
@@ -45,6 +49,7 @@ export class ApiFixture extends ApiBase {
     this.project.setAuthToken(token);
     this.run.setAuthToken(token);
     this.coverage.setAuthToken(token);
+    this.milestone.setAuthToken(token);
   }
 
   override clearAuthToken() {
@@ -56,5 +61,6 @@ export class ApiFixture extends ApiBase {
     this.project.clearAuthToken();
     this.run.clearAuthToken();
     this.coverage.clearAuthToken();
+    this.milestone.clearAuthToken();
   }
 }
