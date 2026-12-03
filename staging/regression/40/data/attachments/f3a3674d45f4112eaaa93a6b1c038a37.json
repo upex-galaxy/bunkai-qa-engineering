@@ -1,0 +1,20 @@
+{
+  "title": "ATC C (criterion 201)",
+  "module_id": "baaa9289-ac2d-49a0-9561-942cec3725ce",
+  "user_story_id": "c0f7d1eb-fb7f-42e0-9569-ab5cd442ba6b",
+  "acceptance_criterion_ids": [
+    "0435fcca-e22c-473f-aecc-d12dca45e467"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Exercise the bound acceptance criteria"
+    }
+  ],
+  "assertions": [
+    {
+      "content": "The bound acceptance criteria hold"
+    }
+  ]
+}

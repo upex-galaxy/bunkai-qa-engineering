@@ -1,0 +1,10 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/b4c9e64f-eda0-44f1-bb39-7acaf6d8d3c0/projects
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/a16393d9-7f80-4bb0-a3f9-1271d0604865/environments
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/a16393d9-7f80-4bb0-a3f9-1271d0604865/milestones
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/a16393d9-7f80-4bb0-a3f9-1271d0604865/test-plans
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/a16393d9-7f80-4bb0-a3f9-1271d0604865/test-plans
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/a16393d9-7f80-4bb0-a3f9-1271d0604865/milestones/9596f337-2cde-4136-9f2f-13693a69915f/plans
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/milestones/9596f337-2cde-4136-9f2f-13693a69915f/archive
+✅ [BK-2038] restoreMilestoneFromDetail - PASS (1659ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/projects/a16393d9-7f80-4bb0-a3f9-1271d0604865/milestones

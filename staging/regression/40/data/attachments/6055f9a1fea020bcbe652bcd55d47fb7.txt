@@ -1,0 +1,8 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/26d4df3c-2f15-4010-82bb-4d88aff2020d/projects
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/cd8e7e5c-5873-4eef-8a97-55601eb22490/environments
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/cd8e7e5c-5873-4eef-8a97-55601eb22490/milestones
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/milestones/f7e968cd-2290-4257-b9fd-1631e8605864/archive
+---- API NOK: 409 - https://staging-upexbunkai.vercel.app/api/v1/milestones/f7e968cd-2290-4257-b9fd-1631e8605864
+✅ [BK-2040] refuseEditOfArchivedMilestone - PASS (368ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/projects/cd8e7e5c-5873-4eef-8a97-55601eb22490/milestones

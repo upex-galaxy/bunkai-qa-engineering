@@ -1,0 +1,8 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/workspaces/3a19c64a-4c6e-4f44-9b28-1c7f9a2710e4/projects
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/55c65d37-802d-40e4-8378-3c7575456f2b/environments
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/55c65d37-802d-40e4-8378-3c7575456f2b/milestones
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/55c65d37-802d-40e4-8378-3c7575456f2b/milestones
+✅ [BK-2035] archiveMilestoneFromList - PASS (1647ms)
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/projects/55c65d37-802d-40e4-8378-3c7575456f2b/milestones
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/projects/55c65d37-802d-40e4-8378-3c7575456f2b/milestones
