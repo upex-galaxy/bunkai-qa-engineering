@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "conflict",
+    "message": "This milestone is archived. Restore it before attaching or detaching test plans.",
+    "details": {
+      "reason": "milestone_archived"
+    },
+    "request_id": "c9bc9667-4d91-4dff-a618-5b54b5157a56"
+  }
+}

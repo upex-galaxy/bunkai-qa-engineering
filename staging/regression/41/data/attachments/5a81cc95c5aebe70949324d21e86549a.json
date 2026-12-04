@@ -1,0 +1,55 @@
+{
+  "run": {
+    "id": "7ea1dec0-b518-42a3-9ad1-8bc7c2642d99",
+    "atcs": [
+      {
+        "id": "33f3582e-67cc-41a5-995d-8e64c926d628",
+        "steps": [
+          {
+            "id": "5d497c44-add0-4d6d-bb40-0274dc768739",
+            "note": null,
+            "status": "pending",
+            "content": "Exercise the bound acceptance criteria",
+            "expected": null,
+            "position": 1,
+            "input_data": null,
+            "atc_step_id": "901ecd21-f8c4-4db9-9ef0-2321068184ff",
+            "executed_at": null,
+            "evidence_url": null
+          }
+        ],
+        "atc_id": "7431e77c-68c1-41a5-a11a-db80c74692e5",
+        "status": "pending",
+        "position": 1,
+        "atc_title": "ATC for row 6: passed then skipped"
+      }
+    ],
+    "branch": null,
+    "commit": null,
+    "report": null,
+    "status": "running",
+    "test_id": "31800e1e-7732-45e6-9aaf-b7c67ca52a74",
+    "version": 1,
+    "replayed": false,
+    "atc_count": 1,
+    "module_id": "bfd89c71-4cab-47d2-b81d-7bce02b3c4eb",
+    "created_at": "2026-12-04T13:02:17.117477+00:00",
+    "project_id": "bf862c54-57c6-4723-beeb-19d166f79b95",
+    "started_at": "2026-12-04T13:02:17.117477+00:00",
+    "step_count": 1,
+    "test_title": "qa sandbox test 7431e77c",
+    "updated_at": "2026-12-04T13:02:17.117477+00:00",
+    "finished_at": null,
+    "module_name": "Row 6 passed skipped",
+    "abort_reason": null,
+    "pipeline_url": null,
+    "workspace_id": "3f07a99b-ed36-4036-b42c-cff024428921",
+    "evidence_urls": [],
+    "executor_mode": "human",
+    "executor_name": "cli-signin",
+    "pipeline_name": null,
+    "environment_id": "227ac7d7-6528-4780-b44c-eb49ee9db6b3",
+    "environment_name": "staging",
+    "executor_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4"
+  }
+}

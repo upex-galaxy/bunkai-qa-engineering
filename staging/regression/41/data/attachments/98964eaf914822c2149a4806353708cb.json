@@ -1,0 +1,20 @@
+{
+  "title": "ATC for row 1: none then skipped",
+  "module_id": "4865be2c-2967-4c90-9981-4f57673e7fab",
+  "user_story_id": "3db495f3-7bf6-4c27-8e57-8e445b92239d",
+  "acceptance_criterion_ids": [
+    "2f562405-471c-4964-b819-ebc89c687ef1"
+  ],
+  "layer": "API",
+  "steps": [
+    {
+      "position": 1,
+      "content": "Exercise the bound acceptance criteria"
+    }
+  ],
+  "assertions": [
+    {
+      "content": "The bound acceptance criteria hold"
+    }
+  ]
+}

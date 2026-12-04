@@ -1,0 +1,76 @@
+{
+  "workspaces": [
+    {
+      "id": "d891c079-4d62-4409-b0c4-18929b17207e",
+      "slug": "bunkai-qa-auto-ec8c39",
+      "name": "Bunkai QA Automation",
+      "owner_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+      "plan": "community",
+      "created_at": "2026-06-29T04:50:48.649754+00:00",
+      "role": "owner"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000041",
+      "slug": "bk337-admin-role-qa",
+      "name": "BK-337 Admin Role (QA fixture)",
+      "owner_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+      "plan": "community",
+      "created_at": "2026-08-19T00:17:20.369673+00:00",
+      "role": "admin"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000051",
+      "slug": "bk337-viewer-role-qa",
+      "name": "BK-337 Viewer Role (QA fixture)",
+      "owner_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+      "plan": "community",
+      "created_at": "2026-08-19T00:17:20.369673+00:00",
+      "role": "viewer"
+    },
+    {
+      "id": "e000b5bc-1d56-4caa-abbe-d176532261d3",
+      "slug": "qa-team-s5",
+      "name": "QA Team S5",
+      "owner_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+      "plan": "community",
+      "created_at": "2026-10-25T20:06:36.567571+00:00",
+      "role": "owner"
+    },
+    {
+      "id": "dd7b71a2-8720-411d-ab6e-cdde2be60241",
+      "slug": "qa-bk232-plan-limits",
+      "name": "QA BK-232 Plan Limits (permanent)",
+      "owner_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+      "plan": "community",
+      "created_at": "2026-11-19T01:32:32.30832+00:00",
+      "role": "owner"
+    },
+    {
+      "id": "3a19c64a-4c6e-4f44-9b28-1c7f9a2710e4",
+      "slug": "qa-sbx-mil-archive-0dj2qn7p",
+      "name": "qa sandbox mil-archive 0dj2qn7p",
+      "owner_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+      "plan": "community",
+      "created_at": "2026-12-03T23:55:32.756083+00:00",
+      "role": "owner"
+    },
+    {
+      "id": "26d4df3c-2f15-4010-82bb-4d88aff2020d",
+      "slug": "qa-sbx-mil-refuse-7itl0gqa",
+      "name": "qa sandbox mil-refuse 7itl0gqa",
+      "owner_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+      "plan": "community",
+      "created_at": "2026-12-03T23:55:39.414115+00:00",
+      "role": "owner"
+    },
+    {
+      "id": "b4c9e64f-eda0-44f1-bb39-7acaf6d8d3c0",
+      "slug": "qa-sbx-mil-restore-l4qky43x",
+      "name": "qa sandbox mil-restore l4qky43x",
+      "owner_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+      "plan": "community",
+      "created_at": "2026-12-03T23:55:51.245198+00:00",
+      "role": "owner"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "run": {
+    "id": "d55187b3-65c4-4d36-b639-2972da5e0eed",
+    "atcs": [
+      {
+        "id": "d1ac0885-9365-46b9-9cd6-4bb783c8ee29",
+        "steps": [
+          {
+            "id": "553b8f48-ba6a-472e-b99d-e78846001608",
+            "note": null,
+            "status": "skipped",
+            "content": "Exercise the bound acceptance criteria",
+            "expected": null,
+            "position": 1,
+            "input_data": null,
+            "atc_step_id": "42734bf0-d4e1-4244-b9c2-8cca02b92557",
+            "executed_at": null,
+            "evidence_url": null
+          }
+        ],
+        "atc_id": "654ef994-7692-4761-8b29-128a8dbea52f",
+        "status": "skipped",
+        "position": 1,
+        "atc_title": "ATC for row 1: none then skipped"
+      }
+    ],
+    "branch": null,
+    "commit": null,
+    "report": null,
+    "status": "aborted",
+    "test_id": "acbec9d7-0bef-4a2b-9cac-1b115f5f976d",
+    "version": 2,
+    "atc_count": 1,
+    "module_id": "4865be2c-2967-4c90-9981-4f57673e7fab",
+    "created_at": "2026-12-04T13:02:07.088582+00:00",
+    "project_id": "bf862c54-57c6-4723-beeb-19d166f79b95",
+    "started_at": "2026-12-04T13:02:07.088582+00:00",
+    "step_count": 1,
+    "test_title": "qa sandbox test 654ef994",
+    "updated_at": "2026-12-04T13:02:07.288899+00:00",
+    "finished_at": "2026-12-04T13:02:07.288899+00:00",
+    "module_name": "Row 1 none skipped",
+    "abort_reason": "Seeded skipped outcome for a coverage regression",
+    "pipeline_url": null,
+    "workspace_id": "3f07a99b-ed36-4036-b42c-cff024428921",
+    "evidence_urls": [],
+    "executor_mode": "human",
+    "executor_name": "cli-signin",
+    "pipeline_name": null,
+    "environment_id": "227ac7d7-6528-4780-b44c-eb49ee9db6b3",
+    "environment_name": "staging",
+    "executor_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4"
+  }
+}

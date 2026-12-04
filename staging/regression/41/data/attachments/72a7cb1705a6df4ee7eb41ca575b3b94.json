@@ -1,0 +1,15 @@
+{
+  "test": {
+    "id": "bffb44a3-a64b-4fc9-a886-6ce7584d4271",
+    "steps": [
+      {
+        "atc_id": "bd7de0d3-c6ad-47ed-858f-8d12c564c38f",
+        "position": 1
+      }
+    ],
+    "title": "qa sandbox test bd7de0d3",
+    "created_at": "2026-12-04T13:02:08.639752+00:00",
+    "created_by": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+    "workspace_id": "3f07a99b-ed36-4036-b42c-cff024428921"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "atc": {
+    "id": "e9958274-2c6c-46b6-861a-9e9ab1a21500",
+    "slug": "module-a/atc-6d5bb882",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "37c95bf0-c33a-4158-a8a7-11e8be4723ab",
+        "content": "Sum brevis rerum tendo.",
+        "expected": null,
+        "position": 1,
+        "input_data": null
+      }
+    ],
+    "title": "Regression update 3awchpt6mi",
+    "status": "unrun",
+    "version": 2,
+    "priority": null,
+    "module_id": "d8a99118-d82d-4416-ac54-53b65953f75d",
+    "technique": null,
+    "assertions": [
+      {
+        "id": "064eecad-8d91-484b-8ca9-7123703c4b27",
+        "content": "Curiositas aptus aut vulpes laborum temperantia.",
+        "position": 1
+      }
+    ],
+    "created_at": "2026-12-04T13:01:44.691839+00:00",
+    "project_id": "7572e563-a6e8-436d-93d1-8a78ecc79aed",
+    "updated_at": "2026-12-04T13:01:45.15417+00:00",
+    "archived_at": null,
+    "user_story_id": "abede008-b9db-4f19-b328-90f7e23e20a2",
+    "acceptance_criterion_ids": [
+      "80523dcb-2be2-42db-9a66-470928d1815c"
+    ]
+  },
+  "version": 2,
+  "affected_test_count": 0,
+  "affected_archived_test_count": 0
+}

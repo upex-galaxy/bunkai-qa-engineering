@@ -1,0 +1,4 @@
+[WARN] Could not open a session to revoke minted PATs: expect(received).toBe(expected) // Object.is equality
+
+Expected: 200
+Received: 429
