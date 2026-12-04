@@ -18,6 +18,8 @@
 - GitHub repo Secrets (`STAGING_USER_EMAIL/_PASSWORD`) for CI — set externally before first CI run.
 - LOCAL env creds still placeholder.
 - Doc scrub (README/CONTEXT/INSTALLER/docs) → `/sync-ai-memory` (owner-owned, separate pass).
+- Scheduled Regression is off (manual `workflow_dispatch` only); this repo is a teaching demo and the failing tests are left as they are. Proposal for when work resumes: sign in once per user profile (the owner and each user type) in the Playwright global setup, save the session (storageState or token), and have the tests reuse it, instead of each test minting its own token. Today every `api.auth.openSession()` call (`SandboxSteps.deleteThroughSession`, `OwnerSteps.signInOnOwnContext`, `ViewerSteps.joinAsViewer`, the token integration spec) posts `/auth/signin` and mints a PAT, which is what gets the shared staging API to answer 429 (`tests/components/api/AuthApi.ts:116`). The owner already has one login in `tests/setup/ui-auth.setup.ts` and `tests/setup/api-auth.setup.ts`; the gap is the extra sign-ins inside specs and steps, and the Viewer profile, which has no setup yet.
+- Separate users are required only for the Viewer: a Viewer must be a different identity from the Owner to prove the refusal (`tests/components/steps/ViewerSteps.ts:20-21`, `tests/e2e/milestones/refuseViewerArchiveRestore.test.ts:65`), so it gets its own profile and its own saved session. The other specs run as the owner account, and the role under test is switched by the active workspace (`tests/e2e/settings/viewAccountIdentity.test.ts:9`). The specs that must start logged out (`tests/e2e/auth/smoke.test.ts:23`, `tests/e2e/settings/redirectAnonymousToLogin.test.ts:13`) keep an empty session on purpose.
 
 ---
 
