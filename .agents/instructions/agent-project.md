@@ -56,13 +56,9 @@ Overrides of the generic table in `agent-git.md` (§11) for this repo:
 
 ### Accepted divergence: declared policy vs enforced ruleset
 
-The intended disagreement between yaml and host is declared in `git_strategy.policy.accepted_divergences` (`.agents/project.yaml`); that entry, not this prose, is what `bun run git:policy verify` reads. The declared entry:
+The intended disagreement between yaml and host is declared in `git_strategy.policy.accepted_divergences` (`.agents/project.yaml`); that entry, not this prose, is what `bun run git:policy verify` reads. The entry's field, enforced value, acceptance date and reason live there, and `bun run git:policy verify` prints it under ACCEPTED.
 
-```
-main.require_code_owner_review   declared: (unset)   enforced: true (ProtectPublic ruleset)
-```
-
-The ruleset `ProtectPublic` (id `16809542`) does require a code-owner review on `main`, and this repo has no `CODEOWNERS` file, so nobody outside the bypass list could ever satisfy it. Neither side is changed on purpose: the maintainer's admin credential merges the final trunk → `main` PR through the ruleset's bypass list (`policy.admin_bypass: true`), and the host rule keeps protecting every non-bypass contributor. A remote line about a bypassed rule violation is expected here and is not an error. The mechanism (what `verify` and `apply` do with an accepted entry) is in `agent-git.md`; the acceptance date and last reconciliation are `meta.policy_verified` and the entry's own record in the yaml.
+The ruleset `ProtectPublic` requires a pull request on `main`, so a non-bypass contributor cannot push it directly. Neither side is changed on purpose: the maintainer's admin credential is on the ruleset's bypass list (`policy.admin_bypass`) and pushes `main` directly once the evidence gate passes, and the host rule keeps protecting every non-bypass contributor. A remote line about a bypassed rule violation is expected here and is not an error. The mechanism (what `verify` and `apply` do with an accepted entry) is in `agent-git.md`; the acceptance date and last reconciliation are `meta.policy_verified` and the entry's own record in the yaml.
 
 ## 13. PROJECT ASSESSMENT (Phase 1)
 
