@@ -1,0 +1,19 @@
+
+============================================================
+KATA Architecture - Global Teardown
+============================================================
+
+ATC Coverage:
+   3 unique ATC tracked (5 total executions)
+   ✅ Passed: 3 | ❌ Failed: 0 | ⏭️ Skipped: 0
+
+[SKIP] TMS sync disabled (set AUTO_SYNC=true to enable)
+
+[CLEANUP] Revoking 3 PAT(s) minted by this run...
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/auth/signin
+[CLEANUP] Revoked 4 of 4 (incl. the cleanup session's own)
+
+============================================================
+[OK] Global teardown complete
+============================================================
+
