@@ -1,5 +1,6 @@
 import type { TestContextOptions } from '@TestContext';
 
+import { BugDetailPage } from '@ui/BugDetailPage';
 import { LoginPage } from '@ui/LoginPage';
 import { MilestonesPage } from '@ui/MilestonesPage';
 import { SettingsPage } from '@ui/SettingsPage';
@@ -15,6 +16,8 @@ export class UiFixture extends UiBase {
 
   readonly milestones: MilestonesPage;
 
+  readonly bugDetail: BugDetailPage;
+
   constructor(options: TestContextOptions) {
     super(options);
 
@@ -22,5 +25,6 @@ export class UiFixture extends UiBase {
     this.tokens = new TokensPage(options);
     this.settings = new SettingsPage(options);
     this.milestones = new MilestonesPage(options);
+    this.bugDetail = new BugDetailPage(options);
   }
 }

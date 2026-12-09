@@ -1277,8 +1277,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Bulk-edit tags, Module, layer or priority on up to 200 ATCs
-         * @description Bearer `atc:write` (or cookie session). Changes ONE field on up to 200 ATCs of one Project: `tags` (`op` `add` or `remove`, tags normalised like the editor), `module` (validated per ATC against its own User Story's Module subtree, inclusive; the slug's module segment is regenerated and its suffix kept), `layer` or `priority` (`null` clears it). `status` is an Execution Status set by Runs and is not editable. Each ATC is processed on its own: partial success is the normal shape, a refused ATC never rolls back the others, and the report lists one outcome per ATC. An ATC already holding the target value is `unchanged` (no version bump, no event), checked before the stale check, so repeating a request is safe. `version` per item refuses an ATC edited since the caller loaded it (`stale_version`) instead of overwriting it. Each changed ATC emits its own `atc.updated` event with the distinct chaining Test ids. `dry_run: true` runs the same evaluation with no write and no event.
+         * Bulk-edit tags, Module, layer, technique or priority on up to 200 ATCs
+         * @description Bearer `atc:write` (or cookie session). Changes ONE field on up to 200 ATCs of one Project: `tags` (`op` `add` or `remove`, tags normalised like the editor), `module` (validated per ATC against its own User Story's Module subtree, inclusive; the slug's module segment is regenerated and its suffix kept), `layer`, `technique` (one of the five published labels, exact and case-sensitive) or `priority` (`null` clears technique and priority; the key is required). `status` is an Execution Status set by Runs and is not editable. Each ATC is processed on its own: partial success is the normal shape, a refused ATC never rolls back the others, and the report lists one outcome per ATC. An ATC already holding the target value is `unchanged` (no version bump, no event), checked before the stale check, so repeating a request is safe. `version` per item refuses an ATC edited since the caller loaded it (`stale_version`) instead of overwriting it. Each changed ATC emits its own `atc.updated` event with the distinct chaining Test ids. `dry_run: true` runs the same evaluation with no write and no event.
          */
         post: {
             parameters: {
@@ -14503,7 +14503,7 @@ export interface components {
             /** @description Opaque token for the next (older) page, or null when this is the last page. base64url — echo it back verbatim as `?cursor=`; never construct or parse one. */
             next_cursor: string | null;
         };
-        ActivityItem: components["schemas"]["ActivityItemModuleRenamed"] | components["schemas"]["ActivityItemModuleDescriptionUpdated"] | components["schemas"]["ActivityItemModuleMoved"] | components["schemas"]["ActivityItemModuleArchived"] | components["schemas"]["ActivityItemModuleRestored"] | components["schemas"]["ActivityItemAtcCreated"] | components["schemas"]["ActivityItemAtcUpdated"] | components["schemas"]["ActivityItemAtcArchived"] | components["schemas"]["ActivityItemAtcRestored"] | components["schemas"]["ActivityItemTestCreated"] | components["schemas"]["ActivityItemRunFinished"] | components["schemas"]["ActivityItemRunAborted"] | components["schemas"]["ActivityItemBugAssigned"] | components["schemas"]["ActivityItemBugReassigned"] | components["schemas"]["ActivityItemBugUnassigned"] | components["schemas"]["ActivityItemBugStatusChanged"] | components["schemas"]["ActivityItemMemberRemoved"] | components["schemas"]["ActivityItemMemberRoleChanged"] | components["schemas"]["ActivityItemJiraConnectionConnected"] | components["schemas"]["ActivityItemJiraConnectionChanged"] | components["schemas"]["ActivityItemJiraConnectionDisconnected"] | components["schemas"]["ActivityItemBugCorrected"] | components["schemas"]["ActivityItemMilestoneArchived"] | components["schemas"]["ActivityItemMilestoneRestored"] | components["schemas"]["ActivityItemTestRenamed"] | components["schemas"]["ActivityItemTestArchived"] | components["schemas"]["ActivityItemTestRestored"] | components["schemas"]["ActivityItemTestAutomationStatusChanged"];
+        ActivityItem: components["schemas"]["ActivityItemModuleRenamed"] | components["schemas"]["ActivityItemModuleDescriptionUpdated"] | components["schemas"]["ActivityItemModuleMoved"] | components["schemas"]["ActivityItemModuleArchived"] | components["schemas"]["ActivityItemModuleRestored"] | components["schemas"]["ActivityItemAtcCreated"] | components["schemas"]["ActivityItemAtcUpdated"] | components["schemas"]["ActivityItemAtcArchived"] | components["schemas"]["ActivityItemAtcRestored"] | components["schemas"]["ActivityItemTestCreated"] | components["schemas"]["ActivityItemRunFinished"] | components["schemas"]["ActivityItemRunAborted"] | components["schemas"]["ActivityItemBugAssigned"] | components["schemas"]["ActivityItemBugReassigned"] | components["schemas"]["ActivityItemBugUnassigned"] | components["schemas"]["ActivityItemBugStatusChanged"] | components["schemas"]["ActivityItemMemberRemoved"] | components["schemas"]["ActivityItemMemberRoleChanged"] | components["schemas"]["ActivityItemJiraConnectionConnected"] | components["schemas"]["ActivityItemJiraConnectionChanged"] | components["schemas"]["ActivityItemJiraConnectionDisconnected"] | components["schemas"]["ActivityItemBugCorrected"] | components["schemas"]["ActivityItemMilestoneArchived"] | components["schemas"]["ActivityItemMilestoneRestored"] | components["schemas"]["ActivityItemTestRenamed"] | components["schemas"]["ActivityItemTestArchived"] | components["schemas"]["ActivityItemTestRestored"] | components["schemas"]["ActivityItemTestAutomationStatusChanged"] | components["schemas"]["ActivityItemWorkspacePlanUpgraded"] | components["schemas"]["ActivityItemWorkspacePlanDowngraded"] | components["schemas"]["ActivityItemWorkspaceSubscriptionCancelScheduled"] | components["schemas"]["ActivityItemWorkspaceSubscriptionResumed"] | components["schemas"]["ActivityItemWorkspacePaymentFailed"] | components["schemas"]["ActivityItemWorkspacePaymentRecovered"] | components["schemas"]["ActivityItemWorkspacePaymentMethodUpdated"];
         ActivityItemModuleRenamed: {
             /**
              * Format: uuid
@@ -15244,6 +15244,170 @@ export interface components {
             /** @enum {string|null} */
             to_status: "manual-only" | "candidate" | "automated" | null;
         };
+        ActivityItemWorkspacePlanUpgraded: {
+            /**
+             * Format: uuid
+             * @description activity_log row id — stable React key.
+             */
+            id: string;
+            /** @enum {string} */
+            entity_type: "workspace";
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            action: "workspace.plan_upgraded";
+            /** @description Server-rendered, from ACTION_LABELS — never re-derived client-side. */
+            action_label: string;
+            actor: components["schemas"]["ActivityActor"];
+            item: components["schemas"]["ActivityItemLabel"];
+            payload: components["schemas"]["ActivityPayloadWorkspacePlanUpgraded"];
+            /** Format: date-time */
+            created_at: string;
+        };
+        ActivityPayloadWorkspacePlanUpgraded: {
+            plan: string | null;
+            seat_quantity: number | null;
+        };
+        ActivityItemWorkspacePlanDowngraded: {
+            /**
+             * Format: uuid
+             * @description activity_log row id — stable React key.
+             */
+            id: string;
+            /** @enum {string} */
+            entity_type: "workspace";
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            action: "workspace.plan_downgraded";
+            /** @description Server-rendered, from ACTION_LABELS — never re-derived client-side. */
+            action_label: string;
+            actor: components["schemas"]["ActivityActor"];
+            item: components["schemas"]["ActivityItemLabel"];
+            payload: components["schemas"]["ActivityPayloadWorkspacePlanDowngraded"];
+            /** Format: date-time */
+            created_at: string;
+        };
+        ActivityPayloadWorkspacePlanDowngraded: {
+            plan: string | null;
+            read_only_projects: number | null;
+        };
+        ActivityItemWorkspaceSubscriptionCancelScheduled: {
+            /**
+             * Format: uuid
+             * @description activity_log row id — stable React key.
+             */
+            id: string;
+            /** @enum {string} */
+            entity_type: "workspace";
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            action: "workspace.subscription_cancel_scheduled";
+            /** @description Server-rendered, from ACTION_LABELS — never re-derived client-side. */
+            action_label: string;
+            actor: components["schemas"]["ActivityActor"];
+            item: components["schemas"]["ActivityItemLabel"];
+            payload: components["schemas"]["ActivityPayloadWorkspaceSubscriptionCancelScheduled"];
+            /** Format: date-time */
+            created_at: string;
+        };
+        ActivityPayloadWorkspaceSubscriptionCancelScheduled: {
+            ends_at: string | null;
+        };
+        ActivityItemWorkspaceSubscriptionResumed: {
+            /**
+             * Format: uuid
+             * @description activity_log row id — stable React key.
+             */
+            id: string;
+            /** @enum {string} */
+            entity_type: "workspace";
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            action: "workspace.subscription_resumed";
+            /** @description Server-rendered, from ACTION_LABELS — never re-derived client-side. */
+            action_label: string;
+            actor: components["schemas"]["ActivityActor"];
+            item: components["schemas"]["ActivityItemLabel"];
+            payload: components["schemas"]["ActivityPayloadWorkspaceSubscriptionResumed"];
+            /** Format: date-time */
+            created_at: string;
+        };
+        ActivityPayloadWorkspaceSubscriptionResumed: Record<string, never>;
+        ActivityItemWorkspacePaymentFailed: {
+            /**
+             * Format: uuid
+             * @description activity_log row id — stable React key.
+             */
+            id: string;
+            /** @enum {string} */
+            entity_type: "workspace";
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            action: "workspace.payment_failed";
+            /** @description Server-rendered, from ACTION_LABELS — never re-derived client-side. */
+            action_label: string;
+            actor: components["schemas"]["ActivityActor"];
+            item: components["schemas"]["ActivityItemLabel"];
+            payload: components["schemas"]["ActivityPayloadWorkspacePaymentFailed"];
+            /** Format: date-time */
+            created_at: string;
+        };
+        ActivityPayloadWorkspacePaymentFailed: {
+            grace_ends_at: string | null;
+        };
+        ActivityItemWorkspacePaymentRecovered: {
+            /**
+             * Format: uuid
+             * @description activity_log row id — stable React key.
+             */
+            id: string;
+            /** @enum {string} */
+            entity_type: "workspace";
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            action: "workspace.payment_recovered";
+            /** @description Server-rendered, from ACTION_LABELS — never re-derived client-side. */
+            action_label: string;
+            actor: components["schemas"]["ActivityActor"];
+            item: components["schemas"]["ActivityItemLabel"];
+            payload: components["schemas"]["ActivityPayloadWorkspacePaymentRecovered"];
+            /** Format: date-time */
+            created_at: string;
+        };
+        ActivityPayloadWorkspacePaymentRecovered: Record<string, never>;
+        ActivityItemWorkspacePaymentMethodUpdated: {
+            /**
+             * Format: uuid
+             * @description activity_log row id — stable React key.
+             */
+            id: string;
+            /** @enum {string} */
+            entity_type: "workspace";
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            action: "workspace.payment_method_updated";
+            /** @description Server-rendered, from ACTION_LABELS — never re-derived client-side. */
+            action_label: string;
+            actor: components["schemas"]["ActivityActor"];
+            item: components["schemas"]["ActivityItemLabel"];
+            payload: components["schemas"]["ActivityPayloadWorkspacePaymentMethodUpdated"];
+            /** Format: date-time */
+            created_at: string;
+        };
+        ActivityPayloadWorkspacePaymentMethodUpdated: Record<string, never>;
         SendDigestResponse: {
             /** @description Distinct recipients with at least one eligible unread notification. */
             eligible_users: number;
@@ -15425,7 +15589,7 @@ export interface components {
         AtcBulkEditReport: {
             dry_run: boolean;
             /** @enum {string} */
-            field: "tags" | "module" | "layer" | "priority";
+            field: "tags" | "module" | "layer" | "technique" | "priority";
             /** @description Distinct ATCs processed (a repeated id counts once). */
             requested: number;
             /** @description With `dry_run`, how many WOULD change. */
@@ -15502,6 +15666,23 @@ export interface components {
             change: {
                 /** @enum {string} */
                 layer: "UI" | "API" | "Unit";
+            };
+        } | {
+            /** Format: uuid */
+            project_id: string;
+            items: {
+                /** Format: uuid */
+                id: string;
+                /** @default null */
+                version: number | null;
+            }[];
+            /** @default false */
+            dry_run: boolean;
+            /** @enum {string} */
+            field: "technique";
+            change: {
+                /** @enum {string|null} */
+                technique: "Equivalence Partitioning" | "Boundary Value Analysis" | "State Transition" | "Decision Table" | "Pairwise" | null;
             };
         } | {
             /** Format: uuid */

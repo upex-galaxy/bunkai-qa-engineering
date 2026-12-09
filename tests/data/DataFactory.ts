@@ -10,6 +10,7 @@
  */
 
 import type { TestAtc, TestCredentials, TestUser } from '@data/types';
+import type { BugStandaloneCreateBody } from '@schemas/bug.types';
 import type { MilestoneCreateBody } from '@schemas/milestone.types';
 import type { TestPlanCreateBody } from '@schemas/project.types';
 
@@ -116,6 +117,18 @@ export class DataFactory {
 
   static testPlanBody(): TestPlanCreateBody {
     return { name: `qa plan ${this.createSlug(8)}` };
+  }
+
+  static bugBody(target: { projectId: string, moduleId: string }, overrides: Partial<BugStandaloneCreateBody> = {}): BugStandaloneCreateBody {
+    return {
+      project_id: target.projectId,
+      module_id: target.moduleId,
+      title: `qa bug ${this.createSlug(8)}`,
+      severity: 'P3',
+      description: faker.lorem.sentence(),
+      steps_to_reproduce: `1. ${faker.lorem.sentence()}\n2. ${faker.lorem.sentence()}`,
+      ...overrides,
+    };
   }
 }
 
