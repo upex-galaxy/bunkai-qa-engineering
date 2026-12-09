@@ -215,3 +215,6 @@ storage-state-*.json
 
 # JITSO local launch log
 .jitso/
+
+# ----- 2026-12-09 (sync) -----
+.agents/skills/dbhub/

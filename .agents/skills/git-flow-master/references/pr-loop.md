@@ -1,6 +1,6 @@
 # PR loop: from open to merged
 
-This file runs a PR from the moment `gh pr create` returns until the PR merges or closes. The doctrine (what each policy value means, which waits exist, what still asks a person) lives in `.agents/skills/edd/`: `SKILL.md`, `references/flows.md` (Flow 2 and Flow 3), `references/waiting.md` and `references/human-gates.md`. This file is the operations side and cites them instead of restating them. Before the first `gh` call of the session, run the account guard in `session-safety.md`.
+This file runs a PR from the moment `gh pr create` returns until the PR merges or closes. The doctrine (what each policy value means, which waits exist, what still asks a person) lives in `.agents/skills/edd/`: `SKILL.md`, `references/flows.md` (Flow 2, Flow 3 and Flow 4, the promotion PR that `bun run edd promote` opens and merges), `references/waiting.md` and `references/human-gates.md`. This file is the operations side and cites them instead of restating them. Before the first `gh` call of the session, run the account guard in `session-safety.md`.
 
 The loop has no approval step. Every step below is the agent's call, made and reported. The only stops are the items on the closed list in `.agents/skills/edd/references/human-gates.md`, and each one is named where it can occur.
 
@@ -46,7 +46,7 @@ When `verify --merge` fails:
 
 - **Checks red or pending**: wait through the watcher, fix what is red, run `verify --merge` again. Not a human stop.
 - **Host unreadable** (no GitHub origin, no auth, no network): stop and tell the person what `verify --merge` reported (human gate 10). The PR stays open and the watcher still runs.
-- **Nothing on the host requires a check** (the shipped `evidence` push default, a stacked PR on another feature branch, an unprotected trunk): skip `--auto`. Arm the watcher and wait for the `edd/evidence` check from the "EDD Evidence" workflow on the current head (the watcher prints `CHECK EDD Evidence/edd/evidence success on <head>`) and the other contract checks; once `verify --merge` reads them all green, run `gh pr merge <n> --<method>`. This is the auto-merge trap in `.agents/skills/edd/references/flows.md`: on a base that requires no check, `--auto` merges at once, red or not. A green check catches mistakes and drift, not a deliberately forged check (`.agents/skills/edd/SKILL.md` "What the evidence proves").
+- **Nothing on the host requires a check** (the declared `evidence` solo-main exception, a stacked PR on another feature branch, an unprotected trunk): skip `--auto`. Arm the watcher and wait for the `edd/evidence` check from the "EDD Evidence" workflow on the current head (the watcher prints `CHECK EDD Evidence/edd/evidence success on <head>`) and the other contract checks; once `verify --merge` reads them all green, run `gh pr merge <n> --<method>`. This is the auto-merge trap in `.agents/skills/edd/references/flows.md`: on a base that requires no check, `--auto` merges at once, red or not. A green check catches mistakes and drift, not a deliberately forged check (`.agents/skills/edd/SKILL.md` "What the evidence proves").
 
 A draft PR gets no merge call until it is marked ready (`gh pr ready <n>`), then this section runs.
 

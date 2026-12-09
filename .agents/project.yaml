@@ -347,7 +347,7 @@ orchestration:
 # ignored. Empty by default. Read directly by the updater (not a {{VAR}} source): the
 # nested list is skipped by vars:check like git_strategy and qa.qa_epics.
 updater:
-  protected_paths: [scripts/lint-skills.ts] # lint-skills.ts: upstream copy plus project-only STALE_PATH_ALLOWED entries (2 example specs deleted at adapt time, and the maintainer-only .context/ADR/* + .context/api-architecture.md cites that synced skill bodies carry but this repo never receives) — see the notes in the file. build-skill-registry.ts left the list once upstream shipped the same skip for gitignored community (T3) skills
+  protected_paths: [scripts/lint-skills.ts, .env.example] # .env.example: project-only STAGING_VIEWER_* placeholders the synced copy drops. lint-skills.ts: upstream copy plus project-only STALE_PATH_ALLOWED entries (2 example specs deleted at adapt time, and the maintainer-only .context/ADR/* + .context/api-architecture.md cites that synced skill bodies carry but this repo never receives) — see the notes in the file. build-skill-registry.ts left the list once upstream shipped the same skip for gitignored community (T3) skills
   # Upstream deny rules this project does NOT want appended to `.claude/settings.json`.
   # `bun run up` appends every upstream `permissions.deny` entry the project lacks (after a
   # backup; nothing removed or reordered); an entry listed here, by its exact text, is left

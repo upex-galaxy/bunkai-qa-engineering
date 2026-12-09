@@ -224,8 +224,8 @@ git_strategy:
     feature_merge: n/a # merge-commit | squash | rebase-merge | n/a
     hotfix_policy: n/a # branch-off-prod-backmerge | via-integration | none | n/a
   policy: # how strictly protected branches are guarded (set by Strategy Setup Q4; defaults are safe)
-    direct_push_to_protected: evidence # forbidden | confirm | allowed | evidence. `evidence` pushes without asking only when the pre-push evidence gate (`bun run edd gate`) passes; on a fail there is no push and no question. `bun run git:policy` reads a missing or null value as `evidence`. The template ships `evidence`: meta.strategy_source is `inherited`, so nobody has authorized a direct push here, and under `evidence` a push lands only when the gate passes.
-    merge_mode: null # auto | human-approves | manual. auto: with 0 approvals, the agent runs `bun run git:policy verify --merge` at PR open; where the host requires the checks (push forbidden) it enables GitHub auto-merge and GitHub merges once they pass (including edd/evidence), and under the shipped push evidence, where nothing on the host requires a check, the agent merges the PR itself once every contract check is green on its head. human-approves: same call, but the ruleset requires require_pr_reviews approvals first. manual: stop at PR creation, a person merges. `bun run git:policy verify` reads a missing or null value as `auto` and reports its host findings as warnings, and `bun run git:policy apply` derives it as `manual`, until the key is declared.
+    direct_push_to_protected: forbidden # forbidden | confirm | allowed | evidence. `forbidden` (the default when missing or null) routes changes through a PR. `evidence` is the declared solo-main exception: it pushes without asking only when the pre-push evidence gate (`bun run edd gate`) passes; on a fail there is no push and no question. The template ships `forbidden`: meta.strategy_source is `inherited`, so nobody has authorized a direct push here.
+    merge_mode: null # auto | human-approves | manual. auto: with 0 approvals, the agent runs `bun run git:policy verify --merge` at PR open; where the host requires the checks (push forbidden) it enables GitHub auto-merge and GitHub merges once they pass (including edd/evidence), and under the declared `evidence` solo-main exception, where nothing on the host requires a check, the agent merges the PR itself once every contract check is green on its head. human-approves: same call, but the ruleset requires require_pr_reviews approvals first. manual: stop at PR creation, a person merges. `bun run git:policy verify` reads a missing or null value as `auto` and reports its host findings as warnings, and `bun run git:policy apply` derives it as `manual`, until the key is declared.
     admin_bypass: false # true only when the push credential is on the host ruleset's bypass list. While false, a "Bypassed rule violations" line from the remote is a real finding, not noise.
     require_pr_reviews: 1 # required approving reviews on a protected branch. Reconcile against the host with `bun run git:policy verify`.
     # Host divergences that are ACCEPTED, not drift. Each `field` names a `git:policy verify`
@@ -233,6 +233,25 @@ git_strategy:
     # to ACCEPTED (exit 0) and warns when an entry no longer matches anything (stale entry).
     # `apply` preserves the host's side for accepted fields instead of deriving its own rule.
     accepted_divergences: []
+  # OPTIONAL, absent by default. Absent means every protected branch uses policy: above, the
+  # behaviour of a project that never declared these keys. Both are gate keys, and
+  # `bun run edd check` refuses a malformed one with the key named. Declared, nothing enforces
+  # them yet: they are read only to be validated and resolved.
+  #
+  # delivery:
+  #   preset: null # a free label for the preset that filled the map (for example continuous); never read to decide anything
+  #   migrations: null # evidence | review | confirm
+  #   incidents: null # agentic | restore-only | team
+  #   notify_on: [] # release | incident
+  #
+  # branch_policy: # one entry per protected branch; a branch it does not list takes policy: above
+  #   <branch>: # must be in protected (or derived from the strategy)
+  #     direct_push_to_protected: null # forbidden | confirm | allowed | evidence; null or absent = policy.direct_push_to_protected
+  #     merge_mode: null # auto | human-approves | manual; null or absent = policy.merge_mode
+  #     require_pr_reviews: null # 0 or more; null or absent = policy.require_pr_reviews
+  #     feeds: null # the protected branch this one promotes into; the feeds links form one chain, with no cycle, ending at branches.production, which feeds nothing
+  #     promote: null # continuous | on-demand | none, only on a branch with feeds; absent = on-demand with feeds, none without
+  #     promote_method: null # merge-commit | ff-only; absent = decisions.promote_method when it is one of those, else merge-commit
   branch_prefixes:
     precedence: [feat, fix, refactor, test, docs, chore]
     naming_with_key: '{prefix}/{ISSUE-KEY}-{kebab-slug}'
@@ -341,14 +360,17 @@ evidence:
     - { id: lint, cmd: bun run lint:check, where: [pre-push, ci] }
     - { id: types, cmd: bun run types:check, where: [pre-push, ci] }
     - { id: unit, cmd: bun test, where: [pre-push, ci] }
-    - { id: repo-gates, cmd: bun run repo:check, where: [ci] }
-  # Checks an agent session runs and attests. Each entry: {id, kind, tool, envs, min_depth, paths, cmd}.
+    - { id: repo-gates, cmd: bun run repo:gates, where: [ci] }
+  # Checks an agent session runs and attests. Each entry: {id, kind, tool, envs, min_depth, paths, cmd, allow_empty}.
   # kind: what is produced (e.g. screenshots, exploratory, test-run, api-calls). tool: the tool that produces it.
-  # envs: environments to run against. min_depth: lowest depth that requires the check.
+  # envs: environments to run against; `local` is the localhost of the session where the branch lives (the cloud session or VM when one exists), not necessarily the owner's machine. min_depth: lowest depth that requires the check.
   # paths: optional globs; the check is required only when the change touches one. A test-run check
   # attests a JUnit XML or Playwright JSON report of the changed tests: at least one test, none failing.
+  # allow_empty: optional, test-run only, default false; true makes zero tests and none failing an explicit
+  # result (`edd attest --verdict pass` records "no tests found by <cmd>"). Set it only where finding nothing is right.
   # cmd: optional, the command the tester runs, so two testers run the same thing; `bun run edd plan`
   # prints it with {out} (the check's artifact folder), {env} and {changed} (the changed test files) filled.
+  # stage: optional list of change | promote | post-deploy, where the check can be required; absent = [change].
   agentic:
     - id: board-screens
       kind: screenshots
@@ -361,7 +383,7 @@ evidence:
       tool: bun
       envs: [local]
       min_depth: standard
-      cmd: bun test ./scripts/lib/edd ./scripts/edd.test.ts ./scripts/git-policy.test.ts ./scripts/lib/git-policy-setup.test.ts ./cli/lib/agents-schema.test.ts ./cli/framework-gates-scope.test.ts ./scripts/kata-eslint-rules.test.ts ./scripts/oxlint-config.test.ts --reporter=junit --reporter-outfile={out}/junit.xml
+      cmd: bun test --pass-with-no-tests ./scripts ./cli --reporter=junit --reporter-outfile={out}/junit.xml
       paths:
         [
           '.github/workflows/**',
@@ -430,8 +452,19 @@ evidence:
       - { paths: ['**/*.md', 'docs/**', '.agents/instructions/**'], depth: none }
       - { paths: ['.agents/skills/**'], depth: none }
       - { paths: ['cli/sprint-board/app/**', 'cli/evidence-page/**'], depth: light }
-      - { paths: ['tests/**', 'api/**'], depth: standard }
       - { paths: ['tests/components/**', 'tests/fixtures/**', 'playwright.config.ts'], depth: deep }
+      - { paths: ['tests/**/e2e/**', 'tests/**/integration/**'], depth: standard }
+      - { paths: ['tests/utils/**/*.test.ts'], depth: none }
+      - { paths: ['tests/**', 'api/**'], depth: standard }
+  # Optional promotion block (absent: no risk tier). `bun run edd plan --promote <source> <target>` reads it:
+  # promote:
+  #   regression_at: deep         # a range at this depth or higher is critical and runs the regression
+  #   unmatched: regression       # a file no depth rule matches: regression | default
+  #   labels: [edd:regression]    # a merged PR in the range with one of these labels is critical
+  #   regression: [e2e-regression] # ids of test-run checks with stage [promote], run on the exact candidate
+  #   smoke: [prod-smoke]         # ids of checks with stage [post-deploy], run on the deployment of the merge
+  # Optional: the GitHub Deployments environment a promotion check of an env looks in (absent: the env's own name, exact case).
+  # github_environments: { staging: Preview, production: Production } # Vercel's names; local cannot be mapped
   # What always needs a person.
   human:
     paths: # gate paths: the record and the PR block mark a change touching any of them (touches_gate); no verdict depends on it, and a depth rule gives them standard
@@ -458,7 +491,7 @@ evidence:
         git_strategy.branches,
         git_strategy.protected,
         git_strategy.policy,
-      ] # keys of .agents/project.yaml that are gate keys; these five are gate keys whatever this list says
+      ] # keys of .agents/project.yaml that are gate keys; these five, git_strategy.branch_policy, git_strategy.delivery and git_strategy.decisions.promote_method are gate keys whatever this list says
   review:
     bot: null # login of a review bot whose findings must be resolved before merge, or null
     max_rounds: 2 # cap on review-bot loop rounds

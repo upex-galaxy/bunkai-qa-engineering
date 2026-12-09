@@ -416,6 +416,13 @@ export function remoteHeadRef(
   return /^[0-9a-f]{40}$/.test(sha) ? sha : null;
 }
 
+/**
+ * Project level passes exactly `--agent universal`: the body lands once in
+ * `.agents/skills/`. With no `--agent` the CLI installs for every agent it
+ * detects, or for every agent it knows when it detects none (a CI runner),
+ * `agent/skills/` included; naming `claude-code` makes a real `.claude/skills/`
+ * that collides with the alias `repairRepositoryCompatibility()` maintains.
+ */
 export function buildCommunitySkillArgs(
   item: CommunitySkill,
   level: 'project' | 'global',
@@ -426,6 +433,9 @@ export function buildCommunitySkillArgs(
   if (level === 'global') {
     args.push('--global');
     for (const agent of agents) { args.push('--agent', agent); }
+  }
+  else {
+    args.push('--agent', 'universal');
   }
   args.push('--yes');
   return args;
@@ -480,6 +490,11 @@ export const PROJECT_LEVEL_SKILLS: ReadonlyArray<CommunitySkill> = [
   // §7). Project-level because one workflow depends on it and must not hinge on
   // a user's global plugin list; a user-level install satisfies it too.
   { package: 'https://github.com/cathrynlavery/diagram-design', skill: 'diagram-design' },
+  // dbhub (Bytebase): the explore-then-query workflow for `[DB_TOOL]`
+  // (`search_objects` before `execute_sql`). Pairs with the committed DBHub MCP
+  // the way playwright-cli pairs with the browser CLI: the MCP is the tool,
+  // the skill is how the agent uses it.
+  { package: 'https://github.com/bytebase/dbhub', skill: 'dbhub' },
 ];
 
 /**
@@ -2287,19 +2302,22 @@ async function setupGithubRemote(state: InstallState, forceKeys: Set<string>): P
 }
 
 // LINT.IfChange(git-policy-setup)
-interface GitPolicyAnswers { strategy: string, push: string, merge: string }
+type GitPolicyAnswers = { strategy: string, push: string, merge: string } | { preset: string, strategy: string };
 
 interface GitPolicyQuestion {
   id: string
   title: string
   default: string
   choices: { value: string, label: string, day: string, rec?: boolean }[]
+  note?: string
 }
 
 export function parseGitPolicyQuestions(stdout: string): GitPolicyQuestion[] | null {
   try {
     const qs = JSON.parse(stdout) as unknown;
-    if (!Array.isArray(qs) || qs.length !== 3) { return null; }
+    if (!Array.isArray(qs)) { return null; }
+    const presetFirst = qs.length === 4 && (qs[0] as Partial<GitPolicyQuestion> | null)?.id === 'preset';
+    if (!presetFirst && (qs.length !== 3 || qs.some((q: Partial<GitPolicyQuestion> | null) => q?.id === 'preset'))) { return null; }
     const ok = qs.every((q: Partial<GitPolicyQuestion>) => typeof q?.id === 'string' && typeof q.title === 'string' && typeof q.default === 'string' && Array.isArray(q.choices) && q.choices.length > 0);
     return ok ? qs as GitPolicyQuestion[] : null;
   }
@@ -2308,7 +2326,9 @@ export function parseGitPolicyQuestions(stdout: string): GitPolicyQuestion[] | n
 
 export function gitPolicySetupArgs(answers: GitPolicyAnswers | null): string[] {
   const base = ['scripts/git-policy.ts', 'setup', '--plan-only'];
-  return answers === null ? base : [...base, '--strategy', answers.strategy, '--push', answers.push, '--merge', answers.merge, '--write-policy'];
+  if (answers === null) { return base; }
+  if ('preset' in answers) { return [...base, '--preset', answers.preset, '--strategy', answers.strategy, '--write-policy']; }
+  return [...base, '--strategy', answers.strategy, '--push', answers.push, '--merge', answers.merge, '--write-policy'];
 }
 
 async function gitPolicyStep(state: InstallState, forceKeys: Set<string>): Promise<void> {
@@ -2326,18 +2346,21 @@ async function gitPolicyStep(state: InstallState, forceKeys: Set<string>): Promi
       UI!.step({ phase: 'github', why: 'gh', title }).end('skipped', tr('no se pudieron leer las preguntas. Después: <code>bun run git:policy setup</code>', 'could not read the questions. Later: <code>bun run git:policy setup</code>'));
       return;
     }
-    const picked: string[] = [];
+    const picked: Record<string, string> = {};
     for (const q of questions) {
-      picked.push(await ask<string>({
+      if ((q.id === 'push' || q.id === 'merge') && picked.preset !== undefined && picked.preset !== 'custom') { continue; }
+      picked[q.id] = await ask<string>({
         id: `git-${q.id}`,
         kind: 'select',
         kicker: 'Git',
         title: q.title,
-        spec: { options: q.choices.map(c => ({ value: c.value, label: c.label, desc: c.day, ...(c.rec ? { rec: true } : {}) })) },
+        spec: { options: q.choices.map(c => ({ value: c.value, label: c.label, desc: c.day, ...(c.rec ? { rec: true } : {}) })), ...(q.note ? { note: q.note } : {}) },
         default: q.default,
-      }));
+      });
     }
-    answers = { strategy: picked[0]!, push: picked[1]!, merge: picked[2]! };
+    answers = picked.preset !== undefined && picked.preset !== 'custom'
+      ? { preset: picked.preset, strategy: picked.strategy! }
+      : { strategy: picked.strategy!, push: picked.push!, merge: picked.merge! };
   }
   const step = UI!.step({ phase: 'github', why: 'gh', title, detail: tr('plan y comprobación de permisos: el instalador nunca escribe en GitHub', 'plan and permission check: the installer never writes to GitHub') });
   const res = await runStreamed('bun', gitPolicySetupArgs(answers), { step, timeoutMs: 120_000 });
@@ -3452,6 +3475,7 @@ function buildReport(state: InstallState, ui: InstallerUi): { title: string, ton
   }
   next.push({ title: tr('Servidores MCP y CLIs que se conectan fuera de .env', 'MCP servers and CLIs that connect outside .env'), text: tr(`Una vez por máquina: ${HARNESS_LEVEL_MCPS.map(m => m.id).join(', ')} (en tu agente) y ${CLI_LOGINS.map(c => c.cli).join(', ')} (su propia sesión). <code>bun run setup:doctor</code> dice cuáles ya declaraste.`, `Once per machine: ${HARNESS_LEVEL_MCPS.map(m => m.id).join(', ')} (in your agent) and ${CLI_LOGINS.map(c => c.cli).join(', ')} (their own session). <code>bun run setup:doctor</code> says which you already declared.`) });
   next.push({ title: tr('Tu flujo de git', 'Your git flow'), text: tr('El proyecto heredó la estrategia de git del boilerplate. Dile a tu agente "set up our git strategy" para definir la tuya.', 'The project inherited the boilerplate\'s git strategy. Tell your agent "set up our git strategy" to define your own.') });
+  next.push({ title: tr('Revisa la salud de EDD', 'Check EDD readiness'), text: tr('Verifica contrato, descubrimiento de tests, firmantes, ramas y políticas del host sin bloquear.', 'Checks the contract, test discovery, signers, branches and host policies without blocking.'), cmd: 'bun run edd doctor' });
 
   const pending = askHuman.length > 0 || state.postInstall.agentsSetup !== 'completed' || (!SKIP_JIRA && state.postInstall.acliAuth !== 'completed');
   const tone: 'good' | 'warn' | 'bad' = failed > 0 ? 'bad' : (pending || warned > 0) ? 'warn' : 'good';

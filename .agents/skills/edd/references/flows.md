@@ -1,23 +1,23 @@
 # Push and merge flows
 
-Two policy keys decide who lets a change land: `git_strategy.policy.direct_push_to_protected` for a push straight to a protected branch, and `git_strategy.policy.merge_mode` for a PR into one. Both are read from `.agents/project.yaml`. A value the team chose keeps its meaning. When the value or the `git_strategy` block is missing, a direct push reads as `evidence` (the gate, the hook and `git:policy verify` agree), and `merge_mode` reads as `auto` in `git:policy verify` and as `manual` in `git:policy apply`.
+Two policy keys decide who lets a change land: `git_strategy.policy.direct_push_to_protected` for a push straight to a protected branch, and `git_strategy.policy.merge_mode` for a PR into one. Both are read from `.agents/project.yaml`. A value the team chose keeps its meaning. When the value or the `git_strategy` block is missing or `null`, a direct push reads as `forbidden` (PR flow; the gate, the hook and `git:policy verify` agree), and `merge_mode` reads as `auto` in `git:policy verify` and as `manual` in `git:policy apply`. `evidence` written explicitly is the declared solo-main exception.
 
 ## Policy values
 
 | `direct_push_to_protected` | A direct push to a protected branch |
 |---|---|
-| `forbidden` | never; the change goes through a PR |
+| `forbidden` | never; the change goes through a PR. The pre-push gate refuses a direct push to an existing protected branch on the remote (it does not apply to the push that creates the branch) |
 | `confirm` | ask the user before every push |
 | `allowed` | push without asking and without a gate (a standing authorization) |
-| `evidence` | push without asking, and only when the pre-push gate passes. On fail: no push, no question; fix and retry |
+| `evidence` | declared solo-main exception: push without asking, and only when the pre-push gate passes. On fail: no push, no question; fix and retry |
 
 | `merge_mode` | A PR into a protected branch |
 |---|---|
-| `auto` | the agent runs `bun run git:policy verify --merge <base>` at PR open. Where the host requires the checks (the `forbidden` push preset), it runs `gh pr merge --auto --<method>` and GitHub merges when they pass, `edd/evidence` among them. Under the shipped default (push `evidence`, no required check on the host) the agent merges the PR itself, with `--match-head-commit` pinned to the head `verify --merge` read, once every contract check is green there; nobody on the host enforces it. No approval required |
+| `auto` | the agent runs `bun run git:policy verify --merge <base>` at PR open. Where the host requires the checks (the `forbidden` PR-flow default), it runs `gh pr merge --auto --<method>` and GitHub merges when they pass, `edd/evidence` among them. Where nothing on the host requires a check (the declared `evidence` solo-main exception, a stacked PR, an unprotected trunk) the agent merges the PR itself, with `--match-head-commit` pinned to the head `verify --merge` read, once every contract check is green there; nobody on the host enforces it. No approval required |
 | `human-approves` | the same call. Where the host requires the checks and an approval of the last push, GitHub merges after a person approves. Anywhere else `verify --merge` lets the agent merge only after it reads a person's approval of the head commit being merged; an approval of an older commit does not count |
 | `manual` | the agent stops after opening the PR and a person merges, whatever the host requires |
 
-`verify --merge` reads `merge_mode` and the contract from `origin/<base>`, never from the PR branch or the working tree, so a change cannot choose its own merge mode. When `origin/<base>` has no readable `.agents/project.yaml`, it exits 1.
+`verify --merge` reads the `merge_mode` of `<base>` and the contract from the default branch, where the evidence verifier reads the contract (`origin/HEAD`, else `origin/<production>`, else `origin/<base>`), never from the PR branch, the base's own copy or the working tree, so a change cannot choose its own merge mode. When that ref has no readable `.agents/project.yaml`, it exits 1.
 
 The method is a merge commit unless `git_strategy.decisions.feature_merge` declares another. A squash folds the evidence commit into a message body: the signature and the binding to the diff are lost.
 
@@ -49,7 +49,7 @@ The host must allow the direct push: no PR rule on that branch, or a declared by
 
 ## Flow 2: feature branch and PR
 
-In a public repository GitHub runs `pull_request_target`, the trigger of the `edd/evidence` verifier, only where an Actions event policy allows it. A repository admin allows it for `.github/workflows/evidence.yml` (Settings > Actions > Policies, an active policy that restricts the events of that workflow to `pull_request_target`). `bun run git:policy verify` and the `setup` preflight report whether it may run.
+The `edd/evidence` verifier runs on `pull_request_target` so it judges a PR with the default branch's code, and GitHub runs that trigger in a public repository only where an Actions event policy allows it: `bun run git:policy apply --yes` creates that policy for `.github/workflows/evidence.yml` on a public repository (never on a private one), and `bun run git:policy verify` reports its absence as drift.
 
 ```
 branch -> commits -> agentic run -> attest -> push branch -> gh pr create
@@ -68,12 +68,12 @@ branch -> commits -> agentic run -> attest -> push branch -> gh pr create
 | push the branch | author | the `pre-push` static subset; no agentic requirement on a non-protected branch | push refused |
 | open the PR | author | the body carries the rendered evidence (`bun run edd render --pr`); labels and assignee set before review; a reviewer requested only under `human-approves` | |
 | merge | author | `bun run git:policy verify --merge <base>` exits 0: auto-merge where the host requires the checks, the agent's own merge where it does not | red or pending: wait and fix. Host unreadable: stop and tell the person (human gate 10) |
-| CI | Actions | the static jobs and `edd/evidence`; the host requires them only under the `forbidden` push preset, and under the shipped default `verify --merge` reads them | the watcher wakes the author |
+| CI | Actions | the static jobs and `edd/evidence`; the host requires them under the `forbidden` push flow, and where nothing on the host requires them `verify --merge` reads them | the watcher wakes the author |
 | review bot, when `evidence.review.bot` is set | author | fix and answer each finding, up to `evidence.review.max_rounds` rounds | after the cap the finding goes to a person |
-| merge | GitHub under the `forbidden` preset (the ruleset and host auto-merge); the author under the shipped default (the row above) | the ruleset, where the host requires the checks | |
+| merge | GitHub under `forbidden` (the ruleset and host auto-merge); the author where nothing on the host requires the checks (the row above) | the ruleset, where the host requires the checks | |
 | close-out | author | `git fetch`, then `git merge-base --is-ancestor <merge-commit> origin/<base>` | report the discrepancy |
 
-**The auto-merge trap.** `gh pr merge --auto` on a PR that GitHub already considers mergeable merges it at once. On a base that requires no check, "auto-merge" means "merge now, red or not". That is why `verify --merge` comes first. A base that requires no check (the shipped default, a stacked PR on another feature branch, an unprotected trunk) never gets `--auto`: the author waits through the watcher until `verify --merge` reads every contract check green on the head, then runs `gh pr merge --<method>`.
+**The auto-merge trap.** `gh pr merge --auto` on a PR that GitHub already considers mergeable merges it at once. On a base that requires no check, "auto-merge" means "merge now, red or not". That is why `verify --merge` comes first. A base that requires no check (the declared `evidence` solo-main exception, a stacked PR on another feature branch, an unprotected trunk) never gets `--auto`: the author waits through the watcher until `verify --merge` reads every contract check green on the head, then runs `gh pr merge --<method>`.
 
 ## Flow 3: chained or integration-trunk PRs
 
@@ -82,6 +82,30 @@ branch -> commits -> agentic run -> attest -> push branch -> gh pr create
 | each ticket PR | the integration trunk | its own static CI and its own attest | `--auto` only when the trunk carries a ruleset with the required checks; otherwise the author merges after green |
 | final PR | the protected branch | static CI on the trunk tip plus a fresh attest at the tip, at the highest depth of the children; the children's evidence commits stay in the range | the protected branch's `merge_mode`, with a merge commit |
 | stacked PRs straight to the protected branch | the protected branch, each | each its own attest | in order; open the next one only after the previous one merged |
+
+## Flow 4: promotion (merge_mode auto)
+
+For a protected branch whose `git_strategy.branch_policy.<b>.feeds` names another protected branch. One hop per run: `bun run edd promote <source> <target>`, from the close-out of a merge into `<source>`.
+
+```
+git fetch -> contract from the default branch (refused when the contract does not protect it)
+  -> no branch_policy map: exit 2 | promote_method ff-only, or merge_mode of <target> human-approves or manual: exit 3 (package 8b), nothing done
+  -> candidate C := origin/<source> | already on <target>: nothing to promote, exit 0
+  -> edd verify --promote on C --refused--> blocked, no PR, exit 1
+  -> risk tier (evidence.promote) -> pause read -> open or update the one PR <source> -> <target> (body: C, tier, required checks, evidence per hop)
+  -> wait for the required checks on C (bounded) --failed, timed out, head moved--> blocked, exit 1
+  -> pause read -> origin/<target> unchanged -> git:policy verify --merge <target> --head C --exit 1--> blocked
+  -> gh pr merge --merge --match-head-commit C -> read back (merge commit on <target>, second parent C, tree of C) -> release notice -> exit 0
+```
+
+| Step | Rule |
+|---|---|
+| required checks | `edd/evidence`, every static check whose `where` includes `ci`, and the tier's pertinent and regression checks, each by its id as a GitHub Actions check run on C; the latest run of each name counts. A run on another commit never counts. A check that names an env other than `local` fails unless a GitHub deployment of C in that env reads `success` (`bun run edd deployment`) |
+| blocked | a refused range, a failed check, a check not green within `--timeout` (30 minutes), a moved head or target, or `verify --merge` exit 1 blocks this candidate. It never asks a person for an approval: fix forward on `<source>`, which makes the next candidate, or run the command again |
+| newer candidate | the same PR: its body is re-rendered for the new C and the wait starts over on C |
+| release notice | first line `Automatic EDD notice: release`; with no notify channel it is a comment on the promotion PR; posted once per merge commit (a marker in the comment) |
+| resume | state in `.session/edd/promote/<source>--<target>.json`; a run after a host error finds the open PR (no second one), and after a merge that landed it reads the merge back and posts the missing notice once. A blocked candidate that reached `<target>` some other way is reported (exit 1, no notice) until a newer candidate replaces it |
+| pause | read before opening and before merging; the `edd:incident` issue read is package 10 |
 
 ## When a PR changes under you
 

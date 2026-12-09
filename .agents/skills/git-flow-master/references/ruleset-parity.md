@@ -11,7 +11,7 @@
 | --- | --- | --- | --- | --- |
 | `bun run git:policy plan` | no | no | no | 0 |
 | `bun run git:policy verify` | yes | no | no | 1 on unaccepted drift; 0 in parity, when every drift is ACCEPTED (§2b), when the host is unreachable or there is no GitHub origin (warned, not verified), or while `meta.strategy_source` is `inherited` (drift printed as warnings) |
-| `bun run git:policy verify --merge <base>` | yes | no | no | 0 when `<base>` requires `edd/evidence` with an `integration_id` (§2c), or when every contract check is green on the head; 1 otherwise, always under `manual`, and under `human-approves` without an approval of the last push or of the head. `merge_mode` comes from `origin/<base>`. Fail-closed: an unreachable host is not a pass |
+| `bun run git:policy verify --merge <base>` | yes | no | no | 0 when `<base>` requires `edd/evidence` with an `integration_id` (§2c), or when every contract check is green on the head; 1 otherwise, always under `manual`, and under `human-approves` without an approval of the last push or of the head. `merge_mode` comes from the default branch's contract, as the evidence verifier reads it. Fail-closed: an unreachable host is not a pass |
 | `bun run git:policy verify --stamp` | yes | no | `meta.policy_verified` + `policy_source` (`verified`, or `accepted` when accepted divergences exist) when clean | same |
 | `bun run git:policy apply` | yes | no (dry run) | no | 0, or 1 on a refusal: an unreachable host (an empty reading would derive a payload that drops every host rule), a ruleset whose branch list or a protected branch's rules cannot be read, no GitHub Actions check run to read the `integration_id` from, a required context with no check run (§2c), or a loosening without `--allow-loosening` (§4) |
 | `bun run git:policy apply --yes` | yes | yes | no | 0, or 1 on the same refusals or a failed write |
@@ -38,6 +38,18 @@ Derived from the strategy shape, then unioned with whatever `protected:` already
 | `gitlab-flow` | `branches.production` + `branches.integration` + `pre-production` |
 | `sdet` | `branches.production` only: the per-suite trunk is ephemeral (`branches.ephemeral_pattern`) and `integration` is `null`. Protecting it would put ruleset friction on exactly the intermediate merges the strategy exists to keep frictionless. |
 
+### One ruleset per policy group (`git_strategy.branch_policy`)
+
+With no `git_strategy.branch_policy` map every protected branch shares `git_strategy.policy`, and the tool manages the one ruleset `ProtectPublic`, exactly as below. With a map, each protected branch gets its effective policy (its map entry over `git_strategy.policy`), and branches with the same effective `direct_push_to_protected`, `merge_mode` and `require_pr_reviews` form one group with one ruleset. The group that holds `branches.production` keeps the name `ProtectPublic` and updates in place; every other group is named `EDD <branch>[,<branch>]`. An invalid map stops `plan`, `verify` and `apply` with exit 1 and names the key.
+
+| Command | With the map |
+| --- | --- |
+| `plan` | one block per group (refs, rules, approvals), then the repo and Actions patches, then `loosening`: every branch the map gives a looser policy than `git_strategy.policy`, as `<branch>.<field>`. With no map the output is byte for byte the one-ruleset plan. |
+| `apply` | creates or updates the ruleset of each group. GitHub applies the strictest rule where rulesets overlap, so a branch that moves to another group leaves the ruleset it was in. When that makes the branch lighter than the rules the host enforces on it before the apply, the move is a narrowing and a loosening: `apply` refuses it unless both `--narrow-refs` and `--allow-loosening` are passed. A move to a stricter group, or to a group with the same rules, needs no flag. Rulesets that add coverage are written before the ones that drop a ref. |
+| `verify` | per branch, per field, against `rules/branches/<branch>` and that branch's effective policy; a NOTE when a branch is covered by more than one managed ruleset, a NOTE when a managed ruleset includes `~DEFAULT_BRANCH` and the default branch belongs to another group, and a NOTE per branch the map makes looser than `git_strategy.policy` (`branch_policy.<branch>.<field>`). |
+
+A ruleset named `EDD ...` that no group names any more (a renamed or removed group) stays on the host: `apply` lists it, counts its rules when it checks for loosening (only while it is active and does not exclude the branch), and never deletes it. Two groups that would get the same name (a branch name holding a comma) stop the run. A repository admin removes it on the host once nothing needs it. Bypass actors are global: an update never sends them, and a new group's ruleset is seeded as a new `ProtectPublic` would be. A new group's ruleset also starts from the rules of `ProtectPublic`, so rules the tool does not model (`required_signatures` and the like) follow the branches that leave it.
+
 ### Which rules get written
 
 | Rule | Source | Notes |
@@ -45,7 +57,7 @@ Derived from the strategy shape, then unioned with whatever `protected:` already
 | `deletion` | always | every strategy protects against branch deletion |
 | `non_fast_forward` | always | blocks force-push |
 | `creation` | always | |
-| `pull_request` | omitted when `policy.direct_push_to_protected` is `allowed` or `evidence` | the `pull_request` rule is what blocks a direct push. `evidence` maps to the host exactly like `allowed`: the gate that lets the push through is the pre-push evidence gate, not the host. A missing or null value reads as `evidence`, and `verify` reports the `<branch>.direct_push_to_protected` finding as a warning until the key is declared. Declaring either value while shipping the rule is the contradiction this tool exists to catch, unless that exact divergence is listed in `policy.accepted_divergences` (§2b): then the host's rule is carried forward as-is. |
+| `pull_request` | omitted when `policy.direct_push_to_protected` is `allowed` or `evidence` | the `pull_request` rule is what blocks a direct push. `evidence` maps to the host exactly like `allowed`: the gate that lets the push through is the pre-push evidence gate, not the host. A missing or null value reads as `forbidden` (PR flow), and `verify` reports the `<branch>.direct_push_to_protected` finding as a warning until the key is declared. Declaring either value while shipping the rule is the contradiction this tool exists to catch, unless that exact divergence is listed in `policy.accepted_divergences` (§2b): then the host's rule is carried forward as-is. |
 | `pull_request.required_approving_review_count` | `policy.merge_mode`: `auto` → `0`; `human-approves` → `policy.require_pr_reviews` (at least `1`); `manual` → `policy.require_pr_reviews` (`null` → `0`) | see §2c |
 | `pull_request.require_last_push_approval` | `human-approves` → `true`; `auto` and `manual` → `false` | in `human-approves` the agent cannot push after the approval |
 | `pull_request.require_code_owner_review` | derived from whether a `CODEOWNERS` file exists | never declared, see §3 |
@@ -55,7 +67,7 @@ Derived from the strategy shape, then unioned with whatever `protected:` already
 
 ### 2b. Accepted divergences: intended disagreement, formally declared
 
-Sometimes both sides are right on purpose: a repo can declare `direct_push_to_protected: allowed` (how work actually lands: the admin credential is on the bypass list) while the host keeps a `pull_request` rule (protecting every non-bypass contributor). The pair is a decision to record, and there is no drift to fix.
+Sometimes both sides are right on purpose: a repo can declare `direct_push_to_protected: evidence` (the declared solo-main exception, how work actually lands: the admin credential is on the bypass list and pushes once the pre-push evidence gate passes) while the host keeps a `pull_request` rule (protecting every non-bypass contributor). The pair is a decision to record, and there is no drift to fix.
 
 Declare it in `.agents/project.yaml`:
 
@@ -92,6 +104,16 @@ While the mode is undeclared, `verify` also keeps comparing `policy.require_pr_r
 | `pull_request.require_last_push_approval` | `false` | `true` | `false` |
 | `required_status_checks` | managed | managed | preserved |
 
+How the delivery presets map to GitHub ruleset PR settings (GitHub never lets a PR author approve their own pull request):
+
+| Preset | Human placement | Require a pull request before merging | Required approvals | Require approval of the most recent reviewable push |
+| --- | --- | --- | --- | --- |
+| `continuous` | evidence only; the agent merges | on (`pull_request` rule present) | `0` | off (`require_last_push_approval: false`) |
+| `semi-continuous` | stop before production for the owner's OK, then the agent merges | on (`pull_request` rule present) | `0` | off (`require_last_push_approval: false`) |
+| `team-review` | other humans approve each pull request on GitHub | on (`pull_request` rule present) | `>= 1` | on (`require_last_push_approval: true`) |
+
+Solo-main exception: `git:policy setup --preset continuous` offers the PR flow (`forbidden` + `merge_mode: auto`, required approvals `0`, last-push approval off) on single-branch repositories as well. A single-branch repository that deliberately opts in by declaring `direct_push_to_protected: evidence` omits the `pull_request` rule on the host and gates direct pushes with the local pre-push gate (`bun run edd gate`).
+
 `required_status_checks` is derived only for `auto` and `human-approves`, and only when the branch is PR-gated or `policy.admin_bypass` is `true`. The contexts are `edd/evidence` plus every contract static check whose `where` includes `ci` (`evidence.static[].id`). Contexts already on the host that the contract does not name are kept. `strict_required_status_checks_policy` stays as the host has it and defaults to `false`.
 
 The repo-settings patch writes `allow_auto_merge` only in the same call that sets `required_status_checks`. Auto-merge on a base that requires no check is the failure mode: `gh pr merge --auto` finds the PR immediately mergeable and merges it at once, red or not.
@@ -108,7 +130,7 @@ From the same check runs, `apply` also confirms that every required context has 
 | `<branch>.required_checks` | required contexts and their `integration_id` against the contract |
 | `repo.allowed_merge_methods` | the repo's `allow_*_merge` flags against `decisions.feature_merge` |
 
-`verify --merge <base>` is the guard the PR flow calls before every merge. It allows `gh pr merge --auto` only where `<base>` requires `edd/evidence` with an `integration_id`, and the agent's own merge only where every contract check is green on the head. It reads `merge_mode` from `origin/<base>`: `manual` always exits 1, and `human-approves` also needs an approval of the last push or of the head commit. An unreachable host fails it too, because a missing answer must not enable a merge.
+`verify --merge <base>` is the guard the PR flow calls before every merge. It allows `gh pr merge --auto` only where `<base>` requires `edd/evidence` with an `integration_id`, and the agent's own merge only where every contract check is green on the head. It reads the `merge_mode` of `<base>` from the contract on the default branch (`origin/HEAD`, else `origin/<production>`, else `origin/<base>`), where the evidence verifier reads it: `manual` always exits 1, and `human-approves` also needs an approval of the last push or of the head commit. An unreachable host fails it too, because a missing answer must not enable a merge.
 
 ### 2d. Migrating an existing repo
 
@@ -117,13 +139,13 @@ From the same check runs, `apply` also confirms that every required context has 
 | Current declaration | Becomes | Why |
 | --- | --- | --- |
 | no `git_strategy` block, or no `strategy` | nothing: the `setup` verdict, exit 1 | there is no policy line to rewrite; run Strategy Setup first |
-| `direct_push_to_protected` missing or null | nothing: the `none` verdict | it already reads as `evidence` |
-| `meta.strategy_source: inherited` | `evidence` + `merge_mode: auto` | nobody chose |
+| `direct_push_to_protected` missing or null | unchanged; `merge_mode: auto` is offered if undeclared, else `none` | it reads as `forbidden` (PR flow) |
+| `meta.strategy_source: inherited` | `forbidden` + `merge_mode: auto` | nobody chose, so it moves to the default PR flow; the solo-main exception (`evidence`) is a deliberate opt-in |
 | `allowed` | `evidence` + `merge_mode: auto` | same no-ask push, plus the gate |
 | `confirm` (chosen) | unchanged; a one-line offer to move to `evidence` | never change the meaning of a value a team chose |
 | `forbidden` | unchanged; `merge_mode: auto` is offered | auto-merge changes who merges, so ask |
 
-A rewrite to `evidence` needs the evidence gate, `bun run edd`: its script file under `scripts/` and the `edd` key in `package.json`. While either is missing, the rows that would rewrite get the `blocked` verdict instead, and its note names what is missing. The dry run prints that verdict and exits 0. `--yes` writes nothing and exits 1. The `confirm` offer also says the gate is missing.
+A rewrite to `evidence` needs the evidence gate, `bun run edd`: its script file under `scripts/` and the `edd` key in `package.json`. While either is missing, a rewrite to `evidence` (`allowed`) gets the `blocked` verdict instead, and its note names what is missing. The dry run prints that verdict and exits 0. `--yes` writes nothing and exits 1. The `confirm` offer also says the gate is missing.
 
 
 ## 3. What this does not manage, on purpose
@@ -149,6 +171,8 @@ Classic branch protection: `verify` reads it, because a `404` on `branches/{b}/p
 - turns off `require_code_owner_review`;
 - permits a merge method the ruleset forbids;
 - turns on a repo merge setting (`allow_merge_commit`, `allow_squash_merge`, `allow_rebase_merge`) that is off on the repo now;
+- moves a branch out of a ruleset to a group whose rules are lighter than the rules the host enforces on it before the apply (needs `--narrow-refs` as well, §2);
+- lowers the rules of a ruleset that also covers refs no protected branch names (the carried refs below), since those refs are compared nowhere else;
 - stops covering a ref the host ruleset includes (`conditions.ref_name.include`) and `git_strategy.protected` does not list. By default `apply` keeps those refs and sends the union of the host list and the declared branches; only `--narrow-refs` drops them, and that drop is this loosening. `verify` names the extra refs as a NOTE.
 
 A tool that can silently open `main` is a worse problem than the drift it fixes. Some of these changes are legitimate (turning off an unsatisfiable code-owner requirement, for instance), so the flag exists, and each one has to be asked for.
