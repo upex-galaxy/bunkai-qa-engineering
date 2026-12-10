@@ -1,0 +1,15 @@
+❌ [BK-790] viewAccountIdentity - FAIL: no input in the card on the owner workspace
+
+expect(locator).toHaveCount(expected) failed
+
+Locator:  getByTestId('identity-card').getByRole('textbox')
+Expected: 0
+Received: 1
+Timeout:  10000ms
+
+Call log:
+  - no input in the card on the owner workspace getByTestId('identity-card').getByRole('textbox') with timeout 10000ms
+  - waiting for getByTestId('identity-card').getByRole('textbox')
+    24 × locator resolved to 1 element
+       - unexpected value "1"
+

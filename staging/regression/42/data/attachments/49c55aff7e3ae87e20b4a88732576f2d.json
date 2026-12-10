@@ -1,0 +1,41 @@
+{
+  "atc": {
+    "id": "3bf462fc-ef14-474c-91f4-e9028bc4789c",
+    "slug": "module-a/atc-7fb38e97",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "853e56a9-bd0a-4669-aaea-8b128dfe30ec",
+        "content": "Torrens denego accedo delectatio curo depopulo benevolentia.",
+        "expected": null,
+        "position": 1,
+        "input_data": null
+      }
+    ],
+    "title": "Regression update 8k5lw4lcrc",
+    "status": "unrun",
+    "version": 2,
+    "priority": null,
+    "module_id": "d8a99118-d82d-4416-ac54-53b65953f75d",
+    "technique": null,
+    "assertions": [
+      {
+        "id": "0f1e2bd0-f90a-4f7e-ac05-62d08d71fae6",
+        "content": "Vestrum claro crux taceo.",
+        "position": 1
+      }
+    ],
+    "created_at": "2026-12-10T01:03:34.354177+00:00",
+    "project_id": "7572e563-a6e8-436d-93d1-8a78ecc79aed",
+    "updated_at": "2026-12-10T01:03:34.985681+00:00",
+    "archived_at": null,
+    "user_story_id": "abede008-b9db-4f19-b328-90f7e23e20a2",
+    "acceptance_criterion_ids": [
+      "80523dcb-2be2-42db-9a66-470928d1815c"
+    ]
+  },
+  "version": 2,
+  "affected_test_count": 0,
+  "affected_archived_test_count": 0
+}

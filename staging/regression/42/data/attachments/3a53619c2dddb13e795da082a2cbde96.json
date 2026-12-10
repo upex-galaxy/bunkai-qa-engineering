@@ -1,0 +1,38 @@
+{
+  "atc": {
+    "id": "872cd0fd-27aa-412e-b2e2-83a1be38cd3d",
+    "slug": "coverage-kpi-rounding/atc-236b2861",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "0f47f975-5d17-4e86-a96d-444f5cdb8ff6",
+        "content": "Exercise the bound acceptance criteria",
+        "expected": null,
+        "position": 1,
+        "input_data": null
+      }
+    ],
+    "title": "ATC C (criterion 201)",
+    "status": "unrun",
+    "version": 1,
+    "priority": null,
+    "module_id": "65236d99-c81c-4dfe-b3c0-f522349d9b25",
+    "technique": null,
+    "assertions": [
+      {
+        "id": "a3cbe4b6-1010-471f-9c5d-63e92f2d9f5f",
+        "content": "The bound acceptance criteria hold",
+        "position": 1
+      }
+    ],
+    "created_at": "2026-12-10T01:03:57.926005+00:00",
+    "project_id": "5fe50476-0f81-4d6e-97f9-a10bcce32fb1",
+    "updated_at": "2026-12-10T01:03:57.926005+00:00",
+    "archived_at": null,
+    "user_story_id": "990d9bf1-cda7-43e9-ae49-44b35d51eeb9",
+    "acceptance_criterion_ids": [
+      "c100cf71-c217-4eb4-8bc2-7bd205db25eb"
+    ]
+  }
+}

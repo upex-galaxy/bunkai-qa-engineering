@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "conflict",
+    "message": "This milestone is archived. Restore it before editing it.",
+    "details": {
+      "reason": "milestone_archived"
+    },
+    "request_id": "38797a68-8fd5-437d-9255-d8e8fe1c177b"
+  }
+}

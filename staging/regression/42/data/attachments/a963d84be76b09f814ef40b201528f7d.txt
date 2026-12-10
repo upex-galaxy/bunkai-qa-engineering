@@ -1,0 +1,6 @@
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/3e760439-148a-4b5f-b8d3-bd244fc6caf2/milestones
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/3e760439-148a-4b5f-b8d3-bd244fc6caf2/test-plans
+---- API OK: 201 - https://staging-upexbunkai.vercel.app/api/v1/projects/3e760439-148a-4b5f-b8d3-bd244fc6caf2/milestones/731cbc34-9073-4c50-ab40-718ba56bb29b/plans
+---- API OK: 200 - https://staging-upexbunkai.vercel.app/api/v1/milestones/731cbc34-9073-4c50-ab40-718ba56bb29b/archive
+---- API NOK: 409 - https://staging-upexbunkai.vercel.app/api/v1/projects/3e760439-148a-4b5f-b8d3-bd244fc6caf2/milestones/731cbc34-9073-4c50-ab40-718ba56bb29b/plans/f3cb006d-6b90-4638-bca6-24da11ee7900
+✅ [BK-2041] refuseAttachOrDetachOnArchivedMilestone - PASS (204ms)

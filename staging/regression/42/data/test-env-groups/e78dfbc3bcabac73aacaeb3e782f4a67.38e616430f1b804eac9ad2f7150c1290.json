@@ -1,0 +1,1 @@
+{"id":"e78dfbc3bcabac73aacaeb3e782f4a67.38e616430f1b804eac9ad2f7150c1290","fullName":"integration/auth/smoke.test.ts › BK auth API gateway › BK-311: should sign in and authenticate GET /me with the minted PAT","name":"BK-311: should sign in and authenticate GET /me with the minted PAT","status":"passed","testResultsByEnv":{"default":"6d759f0a3c090b128003b5aaeeb17ea7"}}

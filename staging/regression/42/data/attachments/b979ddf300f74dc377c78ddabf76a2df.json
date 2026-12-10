@@ -1,0 +1,67 @@
+{
+  "workspaces": [
+    {
+      "id": "d891c079-4d62-4409-b0c4-18929b17207e",
+      "slug": "bunkai-qa-auto-ec8c39",
+      "name": "Bunkai QA Automation",
+      "owner_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+      "plan": "community",
+      "created_at": "2026-06-29T04:50:48.649754+00:00",
+      "role": "owner"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000041",
+      "slug": "bk337-admin-role-qa",
+      "name": "BK-337 Admin Role (QA fixture)",
+      "owner_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+      "plan": "community",
+      "created_at": "2026-08-19T00:17:20.369673+00:00",
+      "role": "admin"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000051",
+      "slug": "bk337-viewer-role-qa",
+      "name": "BK-337 Viewer Role (QA fixture)",
+      "owner_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+      "plan": "community",
+      "created_at": "2026-08-19T00:17:20.369673+00:00",
+      "role": "viewer"
+    },
+    {
+      "id": "e000b5bc-1d56-4caa-abbe-d176532261d3",
+      "slug": "qa-team-s5",
+      "name": "QA Team S5",
+      "owner_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+      "plan": "community",
+      "created_at": "2026-10-25T20:06:36.567571+00:00",
+      "role": "owner"
+    },
+    {
+      "id": "dd7b71a2-8720-411d-ab6e-cdde2be60241",
+      "slug": "qa-bk232-plan-limits",
+      "name": "QA BK-232 Plan Limits (permanent)",
+      "owner_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+      "plan": "community",
+      "created_at": "2026-11-19T01:32:32.30832+00:00",
+      "role": "owner"
+    },
+    {
+      "id": "d4fd33b7-f066-4d97-85db-61273f4b20f2",
+      "slug": "qa-sbx-def-rules-41i1lzgk",
+      "name": "qa sandbox def-rules 41i1lzgk",
+      "owner_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+      "plan": "community",
+      "created_at": "2026-12-10T00:07:37.142321+00:00",
+      "role": "owner"
+    },
+    {
+      "id": "208dd03d-3ee5-4107-b635-c1e22b2339d9",
+      "slug": "qa-sbx-def-viewer-e705gxkc",
+      "name": "qa sandbox def-viewer e705gxkc",
+      "owner_user_id": "a2fe4e10-aa95-422f-bb32-f1d813e3cdf4",
+      "plan": "community",
+      "created_at": "2026-12-10T00:47:50.633905+00:00",
+      "role": "owner"
+    }
+  ]
+}

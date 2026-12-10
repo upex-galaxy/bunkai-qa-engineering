@@ -1,0 +1,45 @@
+{
+  "atc": {
+    "id": "3bf462fc-ef14-474c-91f4-e9028bc4789c",
+    "slug": "module-a/atc-7fb38e97",
+    "tags": [],
+    "layer": "API",
+    "steps": [
+      {
+        "id": "af5f2b83-a716-44ab-982b-04d527474caa",
+        "content": "Tersus complectus fugiat suscipit tracto blandior conturbo ullam.",
+        "expected": null,
+        "position": 1,
+        "input_data": null
+      },
+      {
+        "id": "b318f84c-69a1-45ab-a5e1-804968ad559c",
+        "content": "Strenuus auctus voro tolero.",
+        "expected": null,
+        "position": 2,
+        "input_data": null
+      }
+    ],
+    "title": "Regression create 2kf6n01pbr",
+    "status": "unrun",
+    "version": 1,
+    "priority": null,
+    "module_id": "d8a99118-d82d-4416-ac54-53b65953f75d",
+    "technique": null,
+    "assertions": [
+      {
+        "id": "0414fc0d-7eba-4a24-9ff8-28b1d7655de5",
+        "content": "Adeptio cavus decumbo aeger.",
+        "position": 1
+      }
+    ],
+    "created_at": "2026-12-10T01:03:34.354177+00:00",
+    "project_id": "7572e563-a6e8-436d-93d1-8a78ecc79aed",
+    "updated_at": "2026-12-10T01:03:34.354177+00:00",
+    "archived_at": null,
+    "user_story_id": "abede008-b9db-4f19-b328-90f7e23e20a2",
+    "acceptance_criterion_ids": [
+      "80523dcb-2be2-42db-9a66-470928d1815c"
+    ]
+  }
+}

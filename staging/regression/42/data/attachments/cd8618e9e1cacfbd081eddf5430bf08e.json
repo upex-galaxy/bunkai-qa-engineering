@@ -1,0 +1,66 @@
+{
+  "kpis": {
+    "ac_bound": 6,
+    "ac_total": 6,
+    "ac_executed": 2,
+    "modules_total": 6,
+    "modules_fully_covered": 2
+  },
+  "modules": [
+    {
+      "status": "not_run",
+      "ac_total": 1,
+      "module_id": "28fdf287-ffe8-4549-b329-a9112ca0c632",
+      "ac_not_run": 1,
+      "ac_executed": 0,
+      "module_name": "Row 1 none skipped",
+      "ac_uncovered": 0
+    },
+    {
+      "status": "not_run",
+      "ac_total": 1,
+      "module_id": "f2e8265a-d713-4538-90da-bf309ad959e7",
+      "ac_not_run": 1,
+      "ac_executed": 0,
+      "module_name": "Row 2 none blocked",
+      "ac_uncovered": 0
+    },
+    {
+      "status": "not_run",
+      "ac_total": 1,
+      "module_id": "6c35301e-1771-4cde-b875-c7e1a4435970",
+      "ac_not_run": 1,
+      "ac_executed": 0,
+      "module_name": "Row 3 none pending",
+      "ac_uncovered": 0
+    },
+    {
+      "status": "fully_covered",
+      "ac_total": 1,
+      "module_id": "b11db21f-283d-412c-883f-c4d52a954eed",
+      "ac_not_run": 0,
+      "ac_executed": 1,
+      "module_name": "Row 4 none passed",
+      "ac_uncovered": 0
+    },
+    {
+      "status": "fully_covered",
+      "ac_total": 1,
+      "module_id": "b93e8345-f884-4016-9b9b-d89d71ffd0bc",
+      "ac_not_run": 0,
+      "ac_executed": 1,
+      "module_name": "Row 5 none failed",
+      "ac_uncovered": 0
+    },
+    {
+      "status": "not_run",
+      "ac_total": 1,
+      "module_id": "d522ebd4-fa8c-40e0-9a1f-dc618fccfa58",
+      "ac_not_run": 1,
+      "ac_executed": 0,
+      "module_name": "Row 6 passed skipped",
+      "ac_uncovered": 0
+    }
+  ],
+  "no_coverage": []
+}
