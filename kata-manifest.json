@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-10T00:07:32.598Z",
+  "generatedAt": "2026-12-10T00:26:58.579Z",
   "components": {
     "api": [
       {
@@ -50,7 +50,12 @@
           {
             "id": "BK-2059",
             "method": "correctBugUnderFilingRules",
-            "line": 36
+            "line": 37
+          },
+          {
+            "id": "BK-2065",
+            "method": "refuseViewerBugCorrection",
+            "line": 65
           }
         ]
       },
@@ -232,7 +237,7 @@
   ],
   "summary": {
     "totalComponents": 14,
-    "totalATCs": 20,
+    "totalATCs": 21,
     "apiComponents": 9,
     "uiComponents": 5,
     "stepsModules": 3
