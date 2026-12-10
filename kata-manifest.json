@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-10T00:26:58.579Z",
+  "generatedAt": "2026-12-10T00:26:59.410Z",
   "components": {
     "api": [
       {
@@ -134,7 +134,13 @@
         "name": "BugDetailPage",
         "file": "BugDetailPage.ts",
         "relativePath": "tests/components/ui/BugDetailPage.ts",
-        "atcs": []
+        "atcs": [
+          {
+            "id": "BK-2056",
+            "method": "correctBugTitleAndSeverity",
+            "line": 28
+          }
+        ]
       },
       {
         "name": "LoginPage",
@@ -237,7 +243,7 @@
   ],
   "summary": {
     "totalComponents": 14,
-    "totalATCs": 21,
+    "totalATCs": 22,
     "apiComponents": 9,
     "uiComponents": 5,
     "stepsModules": 3
