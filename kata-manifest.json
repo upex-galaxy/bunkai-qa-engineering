@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-09T23:56:04.886Z",
+  "generatedAt": "2026-12-09T23:58:48.740Z",
   "components": {
     "api": [
       {
@@ -46,7 +46,13 @@
         "name": "BugApi",
         "file": "BugApi.ts",
         "relativePath": "tests/components/api/BugApi.ts",
-        "atcs": []
+        "atcs": [
+          {
+            "id": "BK-2065",
+            "method": "refuseViewerBugCorrection",
+            "line": 45
+          }
+        ]
       },
       {
         "name": "CoverageApi",
@@ -226,7 +232,7 @@
   ],
   "summary": {
     "totalComponents": 14,
-    "totalATCs": 19,
+    "totalATCs": 20,
     "apiComponents": 9,
     "uiComponents": 5,
     "stepsModules": 3
