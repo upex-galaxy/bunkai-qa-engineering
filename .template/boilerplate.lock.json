@@ -1,7 +1,7 @@
 {
   "schemaVersion": 7,
   "templateRepo": "upex-galaxy/agentic-qa-boilerplate",
-  "templateCommit": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+  "templateCommit": "2909edb1439d82dc8222b8c23d4548c8baf3d2e0",
   "perComponentCommit": {
     "claude-config": "1e3bc74a1a43d94ecf0f5627abfdc523c366d338",
     "scripts": "2909edb1439d82dc8222b8c23d4548c8baf3d2e0",
@@ -12,7 +12,7 @@
     "agents-docs": "2909edb1439d82dc8222b8c23d4548c8baf3d2e0",
     "tooling": "2909edb1439d82dc8222b8c23d4548c8baf3d2e0",
     "commands": "1e3bc74a1a43d94ecf0f5627abfdc523c366d338",
-    "skills": "cd3de461aba6bc840d3d03532d1565c61be22ec7",
+    "skills": "2909edb1439d82dc8222b8c23d4548c8baf3d2e0",
     "env-template": "2909edb1439d82dc8222b8c23d4548c8baf3d2e0",
     "agent-compatibility": "2909edb1439d82dc8222b8c23d4548c8baf3d2e0",
     "codex-config": "2909edb1439d82dc8222b8c23d4548c8baf3d2e0",
@@ -188,6 +188,6 @@
     }
   },
   "cliVersion": "8.5",
-  "lastSyncedAt": "2026-12-12T02:23:38.409Z",
+  "lastSyncedAt": "2026-12-12T02:24:19.016Z",
   "variableSystemVersion": 1
 }
