@@ -370,16 +370,10 @@ evidence:
   static:
     - { id: format, cmd: bun run format:check, where: [pre-push, ci] }
     - { id: lint, cmd: bun run lint:check, where: [pre-push, ci] }
-    - { id: types, cmd: bun run types:check, where: [pre-push, ci] }
-    - { id: unit, cmd: bun test, where: [pre-push, ci] }
+    - { id: types, cmd: bun run types:check, where: [ci] }
+    - { id: unit, cmd: bun test, where: [ci] }
     - { id: repo-gates, cmd: bun run repo:check, where: [ci] }
   agentic:
-    - id: board-screens
-      kind: screenshots
-      tool: playwright-cli
-      envs: [local]
-      min_depth: light
-      paths: ['cli/sprint-board/app/**']
     - id: gate-tests
       kind: test-run
       tool: bun
@@ -413,15 +407,10 @@ evidence:
       kind: test-run
       tool: playwright
       envs: [staging]
+      ci_env: staging
       min_depth: standard
       cmd: TEST_ENV={env} PLAYWRIGHT_JUNIT_OUTPUT_NAME={out}/junit.xml bun run test --reporter=junit {changed}
       paths: ['tests/**', 'api/**', 'playwright.config.ts']
-    - id: evidence-page-screens
-      kind: screenshots
-      tool: playwright-cli
-      envs: [local]
-      min_depth: light
-      paths: ['cli/evidence-page/**']
   depth:
     default: none
     rules:
@@ -450,7 +439,6 @@ evidence:
         }
       - { paths: ['**/*.md', 'docs/**', '.agents/instructions/**'], depth: none }
       - { paths: ['.agents/skills/**'], depth: none }
-      - { paths: ['cli/sprint-board/app/**', 'cli/evidence-page/**'], depth: light }
       - { paths: ['tests/**', 'api/**'], depth: standard }
       - { paths: ['tests/components/**', 'tests/fixtures/**', 'playwright.config.ts'], depth: deep }
   human:
