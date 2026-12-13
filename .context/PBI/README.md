@@ -14,7 +14,7 @@ This directory holds **local working notes** per Story / Bug / Test — never a 
 | **Project name**      | Bunkai TMS                                 | confirmed via `acli jira project view --key BK` (2026-05-24) |
 | **Lead**              | Ely                                        | same                                                         |
 | **Type**              | software                                   | same                                                         |
-| **Atlassian site**    | `https://jira.upexgalaxy.com.net/`         | `.agents/project.yaml > issue_tracker.atlassian_url`         |
+| **Atlassian site**    | `https://jira.upexgalaxy.com/`             | `.agents/project.yaml > issue_tracker.atlassian_url`         |
 | **Issue tracker CLI** | `acli` (v1.3+)                             | `.agents/project.yaml > issue_tracker.issue_tracker_cli`     |
 | **TMS**               | Xray on Jira — CLI `bun xray` (Modality A) | `.agents/project.yaml > testing.tms_cli`                     |
 

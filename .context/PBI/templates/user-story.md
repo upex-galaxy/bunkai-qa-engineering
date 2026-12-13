@@ -8,7 +8,7 @@
 
 | Field          | Value                                                                                                                                                                                                  |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Jira key       | [<<TICKET_KEY>>](https://jira.upexgalaxy.com.net/browse/<<TICKET_KEY>>)                                                                                                                                |
+| Jira key       | [<<TICKET_KEY>>](https://jira.upexgalaxy.com/browse/<<TICKET_KEY>>)                                                                                                                                    |
 | Issue type     | Story                                                                                                                                                                                                  |
 | Module / area  | {{module-slug}} (e.g., `atc-authoring`, `runs`, `tokens`, `auth`)                                                                                                                                      |
 | Sprint         | {{Sprint name or "Backlog"}}                                                                                                                                                                           |

@@ -148,6 +148,14 @@ Jira moved `upexgalaxy72` → `upexgalaxy74`, a third restore with the same shap
 - **`jira:sync-workflows` needs no `--force` now**: a plain run re-resolves each mapped slug by its cached status name and refreshes the id (it logs `refreshed from live Jira` and counts `ids refreshed`); `--force` only re-picks every slug from scratch, which this migration used and did not need. Only a status renamed or deleted in Jira keeps its old id, with a warning. Status ids moved in every work type, transition ids moved none. Verify by diffing every `statuses{}` id against `GET /rest/api/3/status`.
 - **`.agents/jira-required.yaml` was adopted from upstream verbatim** before the regeneration (it gained the `test_plan` and `test_execution` required statuses); it is `bootstrapOnly`, so re-check it at the next migration too.
 
+### Jira instance upexguild1 (2026-12-13)
+
+Jira repointed `upexgalaxy74` → `upexguild1` (`https://upexguild1.atlassian.net`).
+
+- **Single host config updated**: `.agents/project.yaml` (`issue_tracker.atlassian_url`) now points to `https://upexguild1.atlassian.net`.
+- **Display URL rewrite extended**: `toDisplayUrl()` in `scripts/sync-jira-issues.ts` now matches both `upexgalaxy<N>` and `upexguild<N>` Atlassian hosts so generated `/browse/` links continue rewriting to `https://jira.upexgalaxy.com` while REST API calls hit the real site.
+- **Template/doc typo fixed**: corrected the trailing `.net` typo on the `https://jira.upexgalaxy.com` vanity URL across `.context/PBI/` templates, `.context/PBI/README.md`, and `.context/project-config.md`.
+
 ---
 
 ## 14. GIT STRATEGY (DOCS EXCEPTION)
