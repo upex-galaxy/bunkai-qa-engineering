@@ -12,8 +12,8 @@
 
 | Field                       | Value                                                                               |
 | --------------------------- | ----------------------------------------------------------------------------------- |
-| Story                       | [<<TICKET_KEY>>](https://jira.upexgalaxy.com.net/browse/<<TICKET_KEY>>)             |
-| Xray Test Plan (Modality A) | [{{BK-NNN}}](https://jira.upexgalaxy.com.net/browse/{{BK-NNN}}) — fill once created |
+| Story                       | [<<TICKET_KEY>>](https://jira.upexgalaxy.com/browse/<<TICKET_KEY>>)             |
+| Xray Test Plan (Modality A) | [{{BK-NNN}}](https://jira.upexgalaxy.com/browse/{{BK-NNN}}) — fill once created |
 | QA owner                    | {{name}}                                                                            |
 | Sprint                      | {{name}}                                                                            |
 | Target env                  | {{`staging` (default) \| `local` \| `production`}}                                  |

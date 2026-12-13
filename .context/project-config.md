@@ -22,7 +22,7 @@ Target is a sibling directory under `/Users/ely/Desktop/projects/bunkai/`. Disco
 | `project_name`       | Bunkai                                      | `.agents/project.yaml > project.project_name`        |
 | `project_key` (Jira) | `BK`                                        | `.agents/project.yaml > project.project_key`         |
 | `webapp_domain`      | `upexbunkai.vercel.app`                     | `.agents/project.yaml > project.webapp_domain`       |
-| Atlassian site       | `https://jira.upexgalaxy.com.net/`          | `.agents/project.yaml > issue_tracker.atlassian_url` |
+| Atlassian site       | `https://jira.upexgalaxy.com/`              | `.agents/project.yaml > issue_tracker.atlassian_url` |
 | Issue tracker        | Jira (CLI: `acli`)                          | `.agents/project.yaml > issue_tracker`               |
 | TMS                  | Xray on Jira (CLI: `bun xray`) — Modality A | `.agents/project.yaml > testing.tms_cli`             |
 | Default test env     | `staging`                                   | `.agents/project.yaml > testing.default_env`         |

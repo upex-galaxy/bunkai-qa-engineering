@@ -8,7 +8,7 @@
 
 | Field                                  | Value                                                                                                                           |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Jira key                               | [<<TC_KEY>>](https://jira.upexgalaxy.com.net/browse/<<TC_KEY>>) — fill once created                                             |
+| Jira key                               | [<<TC_KEY>>](https://jira.upexgalaxy.com/browse/<<TC_KEY>>) — fill once created                                                 |
 | Status                                 | {{Draft \| In Design \| In Review \| Candidate \| In Automation \| Pull Request \| AUTOMATED \| READY \| MANUAL \| DEPRECATED}} |
 | Layer                                  | {{`UI` \| `API` \| `Unit`}} (mirrors Bunkai `atcs.layer` enum)                                                                  |
 | Priority                               | {{P0 \| P1 \| P2 \| P3}}                                                                                                        |
@@ -20,7 +20,7 @@
 
 ## Linkage
 
-- **Story** — [{{BK-XXX}}](https://jira.upexgalaxy.com.net/browse/{{BK-XXX}})
+- **Story** — [{{BK-XXX}}](https://jira.upexgalaxy.com/browse/{{BK-XXX}})
 - **Acceptance Criteria** anchored — `AC<<N>>` (Bunkai data-model invariant: every TC must satisfy ≥1 AC; see BR-017 in `<framework>/.context/SRS/functional-specs.md`).
 - **Test Plan** (Modality A: Xray Test Plan; Modality B: Story custom field comment-mirror) — [{{BK-PPP}}]
 - **Bug originated from** (if regression TC) — [{{BK-BBB}}]

@@ -8,7 +8,7 @@
 
 | Field                               | Value                                                                                  |
 | ----------------------------------- | -------------------------------------------------------------------------------------- |
-| Jira key (filed)                    | [{{BK-NNN}}](https://jira.upexgalaxy.com.net/browse/{{BK-NNN}}) — fill once created    |
+| Jira key (filed)                    | [{{BK-NNN}}](https://jira.upexgalaxy.com/browse/{{BK-NNN}}) — fill once created        |
 | Status                              | Open → In Progress → In Review → Ready For QA → Closed                                 |
 | Side states                         | Deferred · Duplicated · Enhancement · Rejected · Cannot Reproduce · ABORTED            |
 | Priority                            | {{P0 Critical \| P1 High \| P2 Medium \| P3 Low}}                                      |
