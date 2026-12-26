@@ -1,7 +1,0 @@
-{
-  "error": {
-    "code": "unauthorized",
-    "message": "Invalid email or password.",
-    "request_id": "efbcbd26-73fa-407a-803a-538da31eea40"
-  }
-}
